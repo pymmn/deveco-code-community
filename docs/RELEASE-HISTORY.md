@@ -31,11 +31,15 @@ the original development cycle.
 
 ## SHA-256 values
 
+GitHub normalizes spaces in uploaded release asset names to dots. The public
+0.1.5 assets therefore use `DevEco.Code-...`; local build outputs may retain the
+`DevEco Code-...` name. The hashes are unaffected by the rename.
+
 ### 0.1.5
 
 ```text
-E66BEC2D292AFB828716C58078EB5D1A15206A4FA85525191F259546A1712A8D  DevEco Code-0.1.5-x64.exe
-9A52D97B2A3761C116DE62FE9E63EBAC7FC94C0308617F5AFBD1F07808BF179F  DevEco Code-0.1.5-portable.exe
+E66BEC2D292AFB828716C58078EB5D1A15206A4FA85525191F259546A1712A8D  DevEco.Code-0.1.5-x64.exe
+9A52D97B2A3761C116DE62FE9E63EBAC7FC94C0308617F5AFBD1F07808BF179F  DevEco.Code-0.1.5-portable.exe
 ```
 
 ### 0.1.4

@@ -64,8 +64,8 @@ Before publishing a signed release:
 ## User verification today
 
 ```powershell
-Get-AuthenticodeSignature '.\DevEco Code-0.1.5-x64.exe'
-Get-FileHash '.\DevEco Code-0.1.5-x64.exe' -Algorithm SHA256
+Get-AuthenticodeSignature '.\DevEco.Code-0.1.5-x64.exe'
+Get-FileHash '.\DevEco.Code-0.1.5-x64.exe' -Algorithm SHA256
 ```
 
 For 0.1.5, expect `Status` to be `NotSigned` and compare the hash with

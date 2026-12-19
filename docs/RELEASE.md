@@ -122,12 +122,16 @@ deveco-runtime-0.0.0-develop-202612141503-win32-x64.zip
 
 Upload:
 
-- `DevEco Code-X.Y.Z-x64.exe`;
-- `DevEco Code-X.Y.Z-portable.exe`;
+- `DevEco.Code-X.Y.Z-x64.exe`;
+- `DevEco.Code-X.Y.Z-portable.exe`;
 - runtime archive;
 - `deveco-code-community-X.Y.Z-legal.zip`;
 - `SHA256SUMS.txt`;
 - `sbom.spdx.json`.
+
+GitHub normalizes spaces in uploaded release asset names to dots. Use the
+published `DevEco.Code-...` names in links, checksums, and verification
+instructions; the local build output may retain `DevEco Code-...`.
 
 The legal bundle contains:
 

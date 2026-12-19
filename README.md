@@ -19,8 +19,8 @@ in-app HUAWEI ID login, and a modular MCP / Skill / Plugin extension center.
 
 | 下载 | 适用场景 |
 | --- | --- |
-| [安装版](https://github.com/pymmn/deveco-code-community/releases/download/v0.1.5/DevEco%20Code-0.1.5-x64.exe) | 需要开始菜单、桌面快捷方式和卸载入口 |
-| [便携版](https://github.com/pymmn/deveco-code-community/releases/download/v0.1.5/DevEco%20Code-0.1.5-portable.exe) | 不想安装，直接运行体验 |
+| [安装版](https://github.com/pymmn/deveco-code-community/releases/download/v0.1.5/DevEco.Code-0.1.5-x64.exe) | 需要开始菜单、桌面快捷方式和卸载入口 |
+| [便携版](https://github.com/pymmn/deveco-code-community/releases/download/v0.1.5/DevEco.Code-0.1.5-portable.exe) | 不想安装，直接运行体验 |
 | [校验值](https://github.com/pymmn/deveco-code-community/releases/download/v0.1.5/SHA256SUMS.txt) | 下载后核对文件完整性 |
 | [法律声明包](https://github.com/pymmn/deveco-code-community/releases/download/v0.1.5/deveco-code-community-0.1.5-legal.zip) | LICENSE、NOTICE、商标与第三方归属 |
 | [SBOM](https://github.com/pymmn/deveco-code-community/releases/download/v0.1.5/sbom.spdx.json) | 软件物料清单 |
@@ -28,7 +28,7 @@ in-app HUAWEI ID login, and a modular MCP / Skill / Plugin extension center.
 安装版和便携版都已包含官方运行时。下载后建议先核对：
 
 ```powershell
-Get-FileHash '.\DevEco Code-0.1.5-portable.exe' -Algorithm SHA256
+Get-FileHash '.\DevEco.Code-0.1.5-portable.exe' -Algorithm SHA256
 ```
 
 期望值：
@@ -411,6 +411,9 @@ npx electron-builder --win nsis portable
 - `app/dist/DevEco Code-0.1.5-x64.exe`（NSIS 安装包）
 - `app/dist/DevEco Code-0.1.5-portable.exe`（便携版）
 - `outputs/` 中保留同名交付副本与 `SHA256SUMS.txt`
+
+GitHub Release 会把上传资产名中的空格规范化为点，因此公开下载页使用
+`DevEco.Code-...`；本地构建产物仍保留 `DevEco Code-...` 名称。
 
 安装包未签名，Windows SmartScreen 会提示“未知发布者”。正式分发前应配置代码签名证书。
 
