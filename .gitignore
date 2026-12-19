@@ -1,0 +1,60 @@
+# Dependencies and generated build products
+/app/node_modules/
+/app/dist/
+/app/ui/
+/app/vendor/runtime/
+/app/smoke-profile-*/
+/app/app/smoke-profile-*/
+/upstream/
+/outputs/
+
+# Local code-intelligence and browser-testing state
+/.codegraph/
+/.serena/
+/.playwright-cli/
+/codegraph.json
+
+# Local-only instructions and audit notes
+/AGENTS.md
+/PROJECT-AUDIT-AND-ROADMAP*.md
+
+# Debug probes and malformed shell output
+/app-debug-*
+/draft-cleanup-probe.js
+/model-toggle-probe.js
+/provider-fallback-probe.js
+/$null
+
+# Smoke, visual-regression and packaged-test output
+/app/*.log
+/app/*.png
+/app/*-smoke*.json
+/app/desktop-*.json
+/app/final-*.json
+/app/packaged-*.json
+/app/perf-*.json
+/app/portable-*.json
+/app/smoke-*.json
+/app/verify-*.json
+/app/webui-*.json
+
+# Secrets and local credentials
+.env
+.env.*
+!.env.example
+auth.json
+token.enc
+*.pem
+*.pfx
+*.key
+*.p12
+*.log
+*.tmp
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+

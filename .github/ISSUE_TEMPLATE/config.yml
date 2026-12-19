@@ -1,0 +1,15 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Support and usage questions
+    url: https://github.com/pymmn/deveco-code-community/discussions
+    about: Ask usage questions and share ideas in Discussions.
+  - name: Security vulnerability
+    url: https://github.com/pymmn/deveco-code-community/security/advisories/new
+    about: Report vulnerabilities privately. Never post exploit details publicly.
+  - name: FAQ and troubleshooting
+    url: https://github.com/pymmn/deveco-code-community/blob/main/docs/FAQ.md
+    about: Check common install, login, WebUI, and extension questions first.
+  - name: Upstream DevEco Code
+    url: https://gitcode.com/openharmony-sig/deveco-code
+    about: Report upstream runtime or agent issues to the upstream project.
+

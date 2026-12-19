@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0e1116" />
+    <title>扩展中心 · DevEco Code Community</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">跳到主要内容</a>
+    <div id="app" class="app">
+      <header class="titlebar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" focusable="false">
+              <rect x="1" y="1" width="22" height="22" rx="6.5" fill="currentColor" opacity="0.14"></rect>
+              <path
+                d="M4.25 3.25h5.5a8.25 8.25 0 0 1 0 16.5h-5.5V3.25Zm4.1 3.7v9.1h1.4a4.55 4.55 0 0 0 0-9.1h-1.4Z"
+                fill="currentColor"
+                fill-rule="evenodd"
+              ></path>
+              <circle cx="19.15" cy="19.15" r="1.85" fill="#4fd1a1"></circle>
+            </svg>
+          </span>
+          <span class="brand-name">DevEco Code Community</span>
+          <span class="brand-badge">非官方</span>
+          <span class="brand-separator" aria-hidden="true"></span>
+          <span class="brand-section">扩展中心</span>
+        </div>
+        <div class="titlebar-actions">
+          <button id="projectButton" class="titlebar-button project-button" type="button" title="选择项目目录">
+            <span class="project-indicator" aria-hidden="true"></span>
+            <span id="projectLabel" class="project-label">未选择项目</span>
+          </button>
+          <button id="refreshButton" class="titlebar-button" type="button">刷新</button>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="sidebar">
+          <p class="sidebar-kicker">社区扩展</p>
+          <nav class="tabs" aria-label="扩展分类" role="tablist" aria-orientation="vertical">
+            <button
+              id="tab-discover"
+              class="tab is-featured is-active"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-discover"
+              data-tab="discover"
+              tabindex="0"
+            >
+              <span class="tab-glyph tab-glyph-icon" aria-hidden="true">
+                <svg viewBox="0 0 16 16" focusable="false">
+                  <circle cx="7" cy="7" r="4.35"></circle>
+                  <path d="M10.25 10.25 13.4 13.4"></path>
+                  <path d="M7 4.85v4.3M4.85 7h4.3"></path>
+                </svg>
+              </span>
+              <span class="tab-copy">
+                <span class="tab-name">发现扩展</span>
+                <span class="tab-description">从这里开始，先预览再安装</span>
+              </span>
+              <span id="registryCount" class="count">0</span>
+            </button>
+            <button
+              id="tab-mcp"
+              class="tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-mcp"
+              data-tab="mcp"
+              tabindex="-1"
+            >
+              <span class="tab-glyph" aria-hidden="true">M</span>
+              <span class="tab-copy">
+                <span class="tab-name">MCP 服务</span>
+                <span class="tab-description">模型上下文协议</span>
+              </span>
+              <span id="mcpCount" class="count">0</span>
+            </button>
+            <button
+              id="tab-skills"
+              class="tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-skills"
+              data-tab="skills"
+              tabindex="-1"
+            >
+              <span class="tab-glyph" aria-hidden="true">S</span>
+              <span class="tab-copy">
+                <span class="tab-name">技能</span>
+                <span class="tab-description">Skills · 可复用的工作方法</span>
+              </span>
+              <span id="skillCount" class="count">0</span>
+            </button>
+            <button
+              id="tab-plugins"
+              class="tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-plugins"
+              data-tab="plugins"
+              tabindex="-1"
+            >
+              <span class="tab-glyph" aria-hidden="true">P</span>
+              <span class="tab-copy">
+                <span class="tab-name">插件</span>
+                <span class="tab-description">Plugins · 工具与运行时扩展</span>
+              </span>
+              <span id="pluginCount" class="count">0</span>
+            </button>
+          </nav>
+
+          <section class="view-settings" aria-labelledby="densityTitle">
+            <div class="view-settings-heading">
+              <h2 id="densityTitle">信息密度</h2>
+              <span id="densityHint">状态与操作</span>
+            </div>
+            <div class="density-control" role="group" aria-label="信息密度">
+              <button
+                class="density-option is-active"
+                type="button"
+                data-density="simple"
+                aria-pressed="true"
+                aria-label="简洁，只显示状态与操作"
+                title="简洁：只显示状态、名称与操作"
+              >
+                简洁
+              </button>
+              <button
+                class="density-option"
+                type="button"
+                data-density="standard"
+                aria-pressed="false"
+                aria-label="标准，增加说明与关键信息"
+                title="标准：增加服务说明与关键信息"
+              >
+                标准
+              </button>
+              <button
+                class="density-option"
+                type="button"
+                data-density="developer"
+                aria-pressed="false"
+                aria-label="开发者，显示路径、命令与配置细节"
+                title="开发者：显示路径、命令、参数与配置位置"
+              >
+                开发者
+              </button>
+            </div>
+            <p id="densitySummary" class="sr-only" aria-live="polite">当前为简洁模式。</p>
+          </section>
+
+          <section class="context-card" aria-label="运行环境">
+            <div class="context-heading">
+              <h2>运行环境</h2>
+              <span id="contextVersion">—</span>
+            </div>
+            <dl>
+              <div>
+                <dt>项目</dt>
+                <dd id="contextProject">未选择</dd>
+              </div>
+              <div class="context-global-row">
+                <dt>全局配置</dt>
+                <dd id="contextGlobal" class="mono developer-only">读取中…</dd>
+              </div>
+            </dl>
+          </section>
+
+          <div class="sidebar-footer">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            社区版只负责写入本地配置，由上游运行时加载。
+          </div>
+        </aside>
+
+        <main id="mainContent" class="main" tabindex="-1">
+          <header class="page-header">
+            <div class="page-heading">
+              <h1 id="pageTitle">发现扩展</h1>
+              <p id="pageSubtitle" class="page-subtitle">
+                从社区精选与本地注册表发现 MCP、技能与插件；先核对来源和权限，再预览安装。
+              </p>
+            </div>
+            <div id="pageActions" class="page-actions"></div>
+          </header>
+
+          <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+          <div class="panels">
+            <section id="panel-mcp" class="panel" role="tabpanel" aria-labelledby="tab-mcp" hidden>
+              <article class="intro-card">
+                <div class="intro-copy">
+                  <span class="intro-label">MCP 服务</span>
+                  <h2>外部工具接入当前工作区</h2>
+                  <p>
+                    本地进程与远程 HTTP 服务共用运行时 MCP 通道。连接、授权与工具发现均由运行时实时返回。
+                  </p>
+                </div>
+                <div class="intro-metrics">
+                  <div>
+                    <strong id="mcpTotalMetric">0</strong>
+                    <span>服务</span>
+                  </div>
+                  <div>
+                    <strong id="mcpConnectedMetric">0</strong>
+                    <span>在线</span>
+                  </div>
+                  <div>
+                    <strong id="mcpAttentionMetric">0</strong>
+                    <span>待处理</span>
+                  </div>
+                </div>
+              </article>
+              <div class="section-heading">
+                <div>
+                  <h2>服务清单</h2>
+                  <p>连接状态每 15 秒自动刷新，也可手动刷新。</p>
+                </div>
+                <span id="mcpUpdatedAt" class="updated-at">尚未刷新</span>
+              </div>
+              <div id="mcpList" class="collection" aria-live="polite"></div>
+            </section>
+
+            <section id="panel-skills" class="panel" role="tabpanel" aria-labelledby="tab-skills" hidden>
+              <article class="intro-card skill-intro">
+                <div class="intro-copy">
+                  <span class="intro-label">Skills</span>
+                  <h2>把可复用的工作方法装进运行时</h2>
+                  <p>
+                    Skill 是包含 <code>SKILL.md</code> 的目录。安装后写入全局或项目配置，并同步到运行时缓存。
+                  </p>
+                </div>
+                <div class="intro-metrics">
+                  <div>
+                    <strong id="skillEnabledMetric">0</strong>
+                    <span>可用</span>
+                  </div>
+                  <div>
+                    <strong id="skillTotalMetric">0</strong>
+                    <span>已发现</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="install-card">
+                <div class="install-heading">
+                  <div>
+                    <h2>安装本地技能</h2>
+                    <p>选择包含 SKILL.md 的目录，检查清单后安装。</p>
+                  </div>
+                  <span class="step-chip">SKILL.md</span>
+                </div>
+                <form id="skillInstallForm" class="install-form">
+                  <div class="inline-fields">
+                    <label class="field field-compact">
+                      <span>作用域</span>
+                      <select id="skillScope" name="skillScope">
+                        <option value="global">全局</option>
+                        <option value="project">当前项目</option>
+                      </select>
+                    </label>
+                    <button id="skillPickButton" class="button secondary" type="button">选择目录…</button>
+                    <label class="check-field">
+                      <input id="skillOverwrite" name="skillOverwrite" type="checkbox" />
+                      <span>覆盖同名技能</span>
+                    </label>
+                    <button id="skillInstallButton" class="button primary" type="submit" disabled>
+                      安装
+                    </button>
+                  </div>
+                </form>
+                <div id="skillPreview" class="preview" hidden>
+                  <div class="preview-mark" aria-hidden="true">✦</div>
+                  <div class="preview-copy">
+                    <strong id="skillPreviewName">—</strong>
+                    <p id="skillPreviewDescription">—</p>
+                    <p id="skillPreviewMeta" class="preview-meta">—</p>
+                    <code id="skillPreviewPath" class="developer-only">—</code>
+                  </div>
+                </div>
+                <p id="skillInstallStatus" class="install-status" hidden></p>
+                <p id="skillInstallError" class="form-error" hidden></p>
+              </article>
+
+              <div class="section-heading">
+                <div>
+                  <h2>技能清单</h2>
+                  <p>内置 Skill 只读，其余条目可启用、停用或删除。</p>
+                </div>
+                <span id="skillUpdatedAt" class="updated-at">尚未刷新</span>
+              </div>
+              <div id="skillList" class="collection" aria-live="polite"></div>
+            </section>
+
+            <section id="panel-plugins" class="panel" role="tabpanel" aria-labelledby="tab-plugins" hidden>
+              <article class="intro-card plugin-intro">
+                <div class="intro-copy">
+                  <span class="intro-label">Plugins</span>
+                  <h2>通过上游 CLI 安装 npm 插件</h2>
+                  <p>
+                    插件写入运行时 <code>plugin</code> 配置，支持全局与项目作用域。安装需要网络和 npm。
+                  </p>
+                </div>
+                <div class="intro-metrics">
+                  <div>
+                    <strong id="pluginGlobalMetric">0</strong>
+                    <span>全局</span>
+                  </div>
+                  <div>
+                    <strong id="pluginProjectMetric">0</strong>
+                    <span>项目</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="install-card">
+                <div class="install-heading">
+                  <div>
+                    <h2>安装 npm 插件</h2>
+                    <p>支持包名与版本，例如 <code>@scope/plugin@1.2.0</code>。</p>
+                  </div>
+                </div>
+                <form id="pluginInstallForm" class="install-form">
+                  <div class="inline-fields plugin-fields">
+                    <label class="field field-grow">
+                      <span>npm 模块</span>
+                      <input
+                        id="pluginModule"
+                        name="pluginModule"
+                        type="text"
+                        autocomplete="off"
+                        spellcheck="false"
+                        placeholder="@scope/plugin 或 package@version"
+                      />
+                    </label>
+                    <label class="field field-compact">
+                      <span>作用域</span>
+                      <select id="pluginScope" name="pluginScope">
+                        <option value="global">全局</option>
+                        <option value="project">当前项目</option>
+                      </select>
+                    </label>
+                    <label class="check-field">
+                      <input id="pluginForce" name="pluginForce" type="checkbox" />
+                      <span>强制安装</span>
+                    </label>
+                    <button id="pluginInstallButton" class="button primary" type="submit">安装</button>
+                  </div>
+                </form>
+                <pre id="pluginOutput" class="terminal-output" hidden></pre>
+                <p id="pluginInstallError" class="form-error" hidden></p>
+              </article>
+
+              <div class="toolbar-card">
+                <div>
+                  <h2>运行时操作</h2>
+                  <p>刷新配置会重新读取缓存；新插件通常需要重启服务。</p>
+                </div>
+                <div class="toolbar-actions">
+                  <button id="pluginRefreshButton" class="button secondary" type="button">刷新配置</button>
+                  <button id="pluginRestartButton" class="button secondary" type="button">重启服务</button>
+                  <button id="pluginOpenGlobal" class="button ghost" type="button">全局配置</button>
+                  <button id="pluginOpenProject" class="button ghost" type="button">项目配置</button>
+                </div>
+              </div>
+
+              <div class="section-heading">
+                <div>
+                  <h2>插件清单</h2>
+                  <p>移除只删除配置条目，不会卸载 npm 包。</p>
+                </div>
+                <span id="pluginUpdatedAt" class="updated-at">尚未刷新</span>
+              </div>
+              <div id="pluginList" class="collection" aria-live="polite"></div>
+            </section>
+
+            <section id="panel-discover" class="panel is-active" role="tabpanel" aria-labelledby="tab-discover">
+              <article class="intro-card registry-intro">
+                <div class="intro-copy">
+                  <span class="intro-label">社区精选</span>
+                  <h2>先看来源与风险，再决定是否安装</h2>
+                  <p>
+                    内置社区精选只读，本地注册表可追加。安装先进入预览，不会静默写入配置。
+                  </p>
+                </div>
+                <div class="intro-metrics">
+                  <div>
+                    <strong id="registryTotalMetric">0</strong>
+                    <span>条目</span>
+                  </div>
+                  <div>
+                    <strong id="registryInstallableMetric">0</strong>
+                    <span>可预览</span>
+                  </div>
+                  <div>
+                    <strong id="registryProviderMetric">0</strong>
+                    <span>来源</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="install-card registry-toolbar">
+                <div class="install-heading">
+                  <div>
+                    <h2>筛选目录</h2>
+                    <p>按类型过滤，或搜索名称、发布者与标签。</p>
+                  </div>
+                  <span id="registryUpdatedAt" class="updated-at">尚未读取</span>
+                </div>
+                <div class="registry-controls">
+                  <label class="field field-grow">
+                    <span class="sr-only">搜索目录</span>
+                    <input
+                      id="registrySearch"
+                      type="search"
+                      autocomplete="off"
+                      spellcheck="false"
+                      placeholder="搜索名称、发布者、标签…"
+                    />
+                  </label>
+                  <div class="filter-group" role="group" aria-label="类型筛选">
+                    <button
+                      class="filter-chip is-active"
+                      type="button"
+                      data-registry-kind="all"
+                      aria-pressed="true"
+                    >
+                      全部
+                    </button>
+                    <button
+                      class="filter-chip"
+                      type="button"
+                      data-registry-kind="mcp"
+                      aria-pressed="false"
+                    >
+                      MCP
+                    </button>
+                    <button
+                      class="filter-chip"
+                      type="button"
+                      data-registry-kind="skill"
+                      aria-pressed="false"
+                    >
+                      技能
+                    </button>
+                    <button
+                      class="filter-chip"
+                      type="button"
+                      data-registry-kind="plugin"
+                      aria-pressed="false"
+                    >
+                      插件
+                    </button>
+                  </div>
+                  <button id="registryReloadButton" class="button secondary" type="button">
+                    刷新目录
+                  </button>
+                </div>
+                <div id="registryWarnings" class="registry-warnings" hidden></div>
+              </article>
+
+              <div class="section-heading">
+                <div>
+                  <h2>目录清单</h2>
+                  <p>社区条目会标注“未复核”；所有安装先预览。</p>
+                </div>
+                <span id="registryResultCount" class="updated-at">0 / 0 条</span>
+              </div>
+              <div id="registryList" class="collection" aria-live="polite"></div>
+
+              <div class="section-heading registry-source-heading">
+                <div>
+                  <h2>目录来源</h2>
+                  <p>内置精选目录与本地注册表的读取状态。</p>
+                </div>
+              </div>
+              <div id="registryProviders" class="provider-list"></div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <dialog id="mcpDialog" class="modal">
+      <form id="mcpForm">
+        <header class="modal-header">
+          <div>
+            <p id="mcpDialogEyebrow" class="eyebrow">新建服务</p>
+            <h2 id="mcpDialogTitle">添加 MCP 服务</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-dialog="mcpDialog" aria-label="关闭">×</button>
+        </header>
+        <div class="modal-body">
+          <div class="form-grid">
+            <label class="field">
+              <span>名称</span>
+              <input id="mcpName" name="mcpName" type="text" autocomplete="off" spellcheck="false" placeholder="例如 github" />
+            </label>
+            <label class="field">
+              <span>作用域</span>
+              <select id="mcpScope" name="mcpScope">
+                <option value="global">全局</option>
+                <option value="project">当前项目</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>类型</span>
+              <select id="mcpType" name="mcpType">
+                <option value="local">本地进程</option>
+                <option value="remote">远程服务</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>请求超时（毫秒）</span>
+              <input id="mcpTimeout" name="mcpTimeout" type="number" min="1" step="500" value="10000" />
+            </label>
+          </div>
+
+          <fieldset id="mcpLocalFields" class="fieldset">
+            <legend>本地进程</legend>
+            <label class="field">
+              <span>启动命令</span>
+              <textarea
+                id="mcpCommand"
+                name="mcpCommand"
+                rows="3"
+                spellcheck="false"
+                placeholder='npx -y @modelcontextprotocol/server-filesystem "C:\workspace"'
+              ></textarea>
+              <small>按 shell 规则拆分参数；也可以粘贴 JSON 字符串数组。</small>
+            </label>
+            <div class="form-grid">
+              <label class="field">
+                <span>工作目录（可选）</span>
+                <input id="mcpCwd" name="mcpCwd" type="text" autocomplete="off" spellcheck="false" placeholder="留空时使用项目目录" />
+              </label>
+              <label class="field">
+                <span>环境变量（可选 JSON）</span>
+                <textarea id="mcpEnvironment" name="mcpEnvironment" rows="3" spellcheck="false" placeholder='{ "TOKEN": "..." }'></textarea>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset id="mcpRemoteFields" class="fieldset" hidden>
+            <legend>远程服务</legend>
+            <label class="field">
+              <span>服务 URL</span>
+              <input id="mcpUrl" name="mcpUrl" type="url" autocomplete="off" spellcheck="false" placeholder="https://example.com/mcp" />
+            </label>
+            <div class="form-grid">
+              <label class="field">
+                <span>请求头（可选 JSON）</span>
+                <textarea id="mcpHeaders" name="mcpHeaders" rows="3" spellcheck="false" placeholder='{ "Authorization": "Bearer ..." }'></textarea>
+              </label>
+              <label class="field">
+                <span>OAuth（可选 JSON 或 false）</span>
+                <textarea id="mcpOAuth" name="mcpOAuth" rows="3" spellcheck="false" placeholder='{ "clientId": "..." }'></textarea>
+              </label>
+            </div>
+          </fieldset>
+
+          <label class="check-field standalone">
+            <input id="mcpEnabled" name="mcpEnabled" type="checkbox" checked />
+            <span>启用此 MCP 服务</span>
+          </label>
+          <p id="mcpFormError" class="form-error" hidden></p>
+        </div>
+        <footer class="modal-footer">
+          <button class="button ghost" type="button" data-close-dialog="mcpDialog">取消</button>
+          <button id="mcpSaveButton" class="button primary" type="submit">保存服务</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="toolsDialog" class="modal wide-modal">
+      <header class="modal-header">
+        <div>
+          <p class="eyebrow">工具发现</p>
+          <h2 id="toolsTitle">工具列表</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-dialog="toolsDialog" aria-label="关闭">×</button>
+      </header>
+      <div class="modal-body">
+        <p id="toolsSummary" class="page-subtitle"></p>
+        <div id="toolsList" class="tools-list"></div>
+      </div>
+      <footer class="modal-footer">
+        <button class="button secondary" type="button" data-close-dialog="toolsDialog">关闭</button>
+      </footer>
+    </dialog>
+
+    <dialog id="authDialog" class="modal">
+      <form id="authForm">
+        <header class="modal-header">
+          <div>
+            <p class="eyebrow">授权流程</p>
+            <h2 id="authTitle">授权服务</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-dialog="authDialog" aria-label="关闭">×</button>
+        </header>
+        <div class="modal-body">
+          <p class="page-subtitle">
+            在浏览器完成授权后，将回调地址中的 <code>code</code> 参数粘贴到下方。也可以让运行时直接等待授权回调。
+          </p>
+          <div class="auth-actions">
+            <button id="authOpenButton" class="button secondary" type="button">重新打开授权页</button>
+            <button id="authAuthenticateButton" class="button primary" type="button">自动等待授权</button>
+          </div>
+          <label class="field">
+            <span>授权码</span>
+            <input id="authCode" name="authCode" type="text" autocomplete="off" spellcheck="false" placeholder="粘贴 code 参数" />
+          </label>
+          <p id="authError" class="form-error" hidden></p>
+        </div>
+        <footer class="modal-footer">
+          <button class="button ghost" type="button" data-close-dialog="authDialog">取消</button>
+          <button id="authSubmitButton" class="button primary" type="submit">完成授权</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="confirmDialog" class="modal confirm-modal">
+      <header class="modal-header">
+        <div>
+          <p class="eyebrow">请确认</p>
+          <h2 id="confirmTitle">确认操作</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-dialog="confirmDialog" aria-label="关闭">×</button>
+      </header>
+      <div class="modal-body">
+        <p id="confirmMessage" class="confirm-message"></p>
+      </div>
+      <footer class="modal-footer">
+        <button id="confirmCancel" class="button ghost" type="button">取消</button>
+        <button id="confirmAccept" class="button danger" type="button">确认</button>
+      </footer>
+    </dialog>
+
+    <dialog id="registryDialog" class="modal wide-modal">
+      <header class="modal-header">
+        <div>
+          <p class="eyebrow">预览安装</p>
+          <h2 id="registryDialogTitle">目录条目</h2>
+        </div>
+        <button
+          class="icon-button"
+          type="button"
+          data-close-dialog="registryDialog"
+          aria-label="关闭"
+        >
+          ×
+        </button>
+      </header>
+      <div id="registryDialogBody" class="modal-body"></div>
+      <footer class="modal-footer">
+        <button id="registryOpenSource" class="button ghost" type="button">打开来源</button>
+        <button class="button secondary" type="button" data-close-dialog="registryDialog">
+          关闭
+        </button>
+        <button id="registryInstall" class="button primary" type="button" disabled>
+          带入安装表单
+        </button>
+      </footer>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <script src="app.js" defer></script>
+  </body>
+</html>

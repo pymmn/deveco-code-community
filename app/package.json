@@ -1,0 +1,97 @@
+{
+  "name": "deveco-desktop",
+  "productName": "DevEco Code",
+  "version": "0.1.5",
+  "description": "Unofficial community desktop and WebUI shell for DevEco Code",
+  "author": "DevEco Code Community contributors",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/pymmn/deveco-code-community",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pymmn/deveco-code-community.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pymmn/deveco-code-community/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "private": true,
+  "type": "commonjs",
+  "main": "src/main/index.js",
+  "scripts": {
+    "start": "electron .",
+    "webui": "electron . --webui",
+    "test": "node --test test/*.test.js",
+    "smoke": "electron . --smoke",
+    "smoke:extensions": "electron . --smoke --extensions",
+    "smoke:webui": "electron . --webui --smoke",
+    "package": "electron-builder --dir",
+    "dist": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.deveco.desktop",
+    "productName": "DevEco Code",
+    "asar": true,
+    "compression": "maximum",
+    "files": [
+      "src/**/*",
+      "package.json",
+      "node_modules/js-yaml/**/*",
+      "node_modules/jsonc-parser/**/*",
+      "!**/*.map"
+    ],
+    "extraResources": [
+      {
+        "from": "vendor/runtime",
+        "to": "runtime"
+      },
+      {
+        "from": "ui",
+        "to": "ui"
+      },
+      {
+        "from": "extensions",
+        "to": "extensions"
+      },
+      {
+        "from": "build/icon.png",
+        "to": "icon.png"
+      }
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.png",
+      "signAndEditExecutable": true,
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "shortcutName": "DevEco Code"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-portable.${ext}"
+    }
+  },
+  "dependencies": {
+    "js-yaml": "^4.3.3",
+    "jsonc-parser": "^3.3.1"
+  },
+  "overrides": {
+    "tar": "^8.1.10"
+  }
+}

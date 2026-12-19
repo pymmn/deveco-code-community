@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Install wrapper dependencies
+        working-directory: app
+        run: npm ci
+
+      - name: Syntax-check main, preload, and extension center
+        working-directory: app
+        run: |
+          Get-ChildItem src -Recurse -Filter *.js |
+            ForEach-Object { node --check $_.FullName }
+          node --check extensions/app.js
+          node --check scripts/pin-skill.js
+
+      - name: Run unit tests
+        working-directory: app
+        run: npm test
+
+      - name: Audit production and development dependencies
+        working-directory: app
+        run: npm audit --registry=https://registry.npmjs.org --audit-level=high
+

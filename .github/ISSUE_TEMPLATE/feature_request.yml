@@ -1,0 +1,56 @@
+name: Feature request
+description: Propose a wrapper capability, UX improvement, or maintenance change.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: User problem
+      description: Describe the problem, not only a preferred implementation.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+
+  - type: dropdown
+    id: boundary
+    attributes:
+      label: Where should this belong?
+      options:
+        - Community wrapper
+        - Upstream DevEco Code
+        - Third-party extension author
+        - Unsure
+    validations:
+      required: true
+
+  - type: textarea
+    id: security
+    attributes:
+      label: Security and upstream compatibility
+      description: Describe any new trust boundary, network access, filesystem access, extension execution, or upstream API dependency.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I checked the roadmap and existing issues.
+          required: true
+        - label: This request does not rely on implying official Huawei status.
+          required: true
+

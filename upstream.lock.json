@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Reproducible release input; not a permanent upstream update freeze",
+  "repository": "https://gitcode.com/openharmony-sig/deveco-code.git",
+  "branch": "develop",
+  "commit": "e00a7e22f03bc476cb05bbecb4741e2a47c9b978",
+  "verifiedAt": "2026-12-19",
+  "license": "Apache-2.0",
+  "runtimePackage": "@deveco/deveco-code-windows-x64",
+  "runtimeVersion": "0.0.0-develop-202612141503",
+  "notes": [
+    "This commit identifies the source used for the 0.1.5 release verification.",
+    "Maintainers are expected to advance to newer upstream commits and rerun the visual matrix.",
+    "The bootstrap script accepts -UpstreamRef to build from a newer ref without editing this file first."
+  ]
+}
+

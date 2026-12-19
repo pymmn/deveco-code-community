@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "package": "@deveco/deveco-code-windows-x64",
+  "version": "0.0.0-develop-202612141503",
+  "platform": "win32-x64",
+  "license": "Apache-2.0",
+  "sourceRepository": "https://gitcode.com/openharmony-sig/deveco-code",
+  "archiveFile": "deveco-runtime-0.0.0-develop-202612141503-win32-x64.zip",
+  "archiveBytes": 66579248,
+  "archiveSha256": "DC99A5044BDF9A54A465AB829B27401D4D7A4A7F10040965A56BA726A46C61A2",
+  "unpackedBytes": 195915007,
+  "releaseUrl": "https://github.com/pymmn/deveco-code-community/releases/download/v0.1.5/deveco-runtime-0.0.0-develop-202612141503-win32-x64.zip",
+  "extractTo": "app/vendor/runtime",
+  "requiredFiles": [
+    "bin/deveco.exe",
+    "LICENSE",
+    "LICENSING.md",
+    "NOTICE",
+    "LICENSES/MIT.txt"
+  ],
+  "notes": [
+    "The archive is a release asset, not a Git blob.",
+    "The bootstrap script verifies archiveSha256 before extraction.",
+    "The runtime keeps its own upstream license and NOTICE files."
+  ]
+}

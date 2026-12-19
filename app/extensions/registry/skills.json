@@ -1,0 +1,687 @@
+{
+  "schemaVersion": 2,
+  "name": "DevEco 精选技能",
+  "skills": [
+    {
+      "id": "skill-frontend-design",
+      "kind": "skill",
+      "name": "Frontend Design",
+      "publisher": "Anthropic",
+      "version": "c82f95bc9d46",
+      "license": "见来源目录 LICENSE.txt",
+      "summary": "为界面建立更有辨识度的视觉方向，避免模板化的默认样式。",
+      "description": "来自 Anthropic Agent Skills 仓库。适合新界面设计、既有界面重塑和视觉方向探索，重点覆盖排版、色彩、层级、密度与细节一致性。安装后会作为提示词载入，并可能读取目录内的参考资料。",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design",
+        "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "sha256": "f2cb741efbe8c747905c1db4858cc70fd2e519b36dd182f9b2dd498889314f94"
+      },
+      "tags": ["design", "frontend", "visual", "layout"],
+      "permissions": ["作为提示词载入 Skill 内容", "读取 Skill 附带的参考资料"],
+      "requires": ["DevEco Code 0.1.4 或更高版本", "能够访问 GitHub"],
+      "risk": "Skill 内容会进入模型上下文；请先阅读 SKILL.md 与引用资料，确认其设计建议符合项目品牌与可访问性要求。",
+      "trust": {
+        "level": "curated",
+        "reviewed": true,
+        "reviewedAt": "2026-12-18",
+        "testedWith": "0.1.4 快照校验"
+      },
+      "install": {
+        "kind": "skill",
+        "name": "frontend-design",
+        "scope": "global",
+        "remote": {
+          "repo": "anthropics/skills",
+          "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+          "path": "skills/frontend-design",
+          "sha256": "f2cb741efbe8c747905c1db4858cc70fd2e519b36dd182f9b2dd498889314f94"
+        }
+      }
+    },
+    {
+      "id": "skill-theme-factory",
+      "kind": "skill",
+      "name": "Theme Factory",
+      "publisher": "Anthropic",
+      "version": "c82f95bc9d46",
+      "license": "见来源目录 LICENSE.txt",
+      "summary": "生成、比较并落地一致的主题配色与视觉变量。",
+      "description": "来自 Anthropic Agent Skills 仓库。适合为产品建立多套主题、统一品牌色与语义色，或把现有配色整理成可维护的设计变量。安装前建议先确定目标平台与深浅色策略。",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/theme-factory",
+        "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "sha256": "88d564dc414f773c860cd5d7cfe6987c98ec4f77db4114b7157802eb7a27f531"
+      },
+      "tags": ["design", "theme", "color", "design-system"],
+      "permissions": ["作为提示词载入 Skill 内容", "读取 Skill 附带的参考与示例"],
+      "requires": ["DevEco Code 0.1.4 或更高版本", "能够访问 GitHub"],
+      "risk": "主题建议不会自动修改项目文件；应用前仍需检查对比度、色盲可读性与品牌授权。",
+      "trust": {
+        "level": "curated",
+        "reviewed": true,
+        "reviewedAt": "2026-12-18",
+        "testedWith": "0.1.4 快照校验"
+      },
+      "install": {
+        "kind": "skill",
+        "name": "theme-factory",
+        "scope": "global",
+        "remote": {
+          "repo": "anthropics/skills",
+          "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+          "path": "skills/theme-factory",
+          "sha256": "88d564dc414f773c860cd5d7cfe6987c98ec4f77db4114b7157802eb7a27f531"
+        }
+      }
+    },
+    {
+      "id": "skill-webapp-testing",
+      "kind": "skill",
+      "name": "Web App Testing",
+      "publisher": "Anthropic",
+      "version": "c82f95bc9d46",
+      "license": "见来源目录 LICENSE.txt",
+      "summary": "用 Playwright 验证本地 Web 应用的功能、交互与视觉状态。",
+      "description": "来自 Anthropic Agent Skills 仓库。适合本地 WebUI 验收、关键路径回归和交互检查。目录内含多个脚本，通常需要 Node.js、Playwright 与项目依赖；安装后请先阅读脚本再运行。",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing",
+        "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "sha256": "e63f2f94ef6fecaea33e780cc1c2ea96f697ed6f5374c3f14e60dc6175157e7c"
+      },
+      "tags": ["testing", "browser", "playwright", "e2e"],
+      "permissions": ["作为提示词载入 Skill 内容", "运行本地测试脚本", "控制浏览器", "读取页面内容"],
+      "requires": ["DevEco Code 0.1.4 或更高版本", "Node.js 18 或更高版本", "Playwright"],
+      "risk": "测试脚本可能启动浏览器与本地进程，并访问被测页面。请只在可信项目中使用，避免把包含凭据的会话暴露给不可信页面。",
+      "trust": {
+        "level": "curated",
+        "reviewed": true,
+        "reviewedAt": "2026-12-18",
+        "testedWith": "0.1.4 快照校验"
+      },
+      "install": {
+        "kind": "skill",
+        "name": "webapp-testing",
+        "scope": "global",
+        "remote": {
+          "repo": "anthropics/skills",
+          "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+          "path": "skills/webapp-testing",
+          "sha256": "e63f2f94ef6fecaea33e780cc1c2ea96f697ed6f5374c3f14e60dc6175157e7c"
+        }
+      }
+    },
+    {
+      "id": "skill-mcp-builder",
+      "kind": "skill",
+      "name": "MCP Builder",
+      "publisher": "Anthropic",
+      "version": "c82f95bc9d46",
+      "license": "见来源目录 LICENSE.txt",
+      "summary": "指导设计、实现、调试与发布高质量的 MCP 服务。",
+      "description": "来自 Anthropic Agent Skills 仓库。覆盖 MCP 工具定义、资源与提示词、传输方式、错误处理和测试建议，适合为本项目编写新的 MCP 扩展或审查现有服务。",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/mcp-builder",
+        "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "sha256": "a0b4e5814dbe789c12941a2d22d488fecffcacd94d4739139d6ea10946a7721a"
+      },
+      "tags": ["mcp", "authoring", "development", "testing"],
+      "permissions": ["作为提示词载入 Skill 内容", "可能生成服务代码", "读取附带的参考资料"],
+      "requires": ["DevEco Code 0.1.4 或更高版本", "Node.js 或 Python 运行环境"],
+      "risk": "生成的 MCP 服务仍需单独审查依赖、权限、网络访问与许可证；不要把示例令牌或私有端点写入公开仓库。",
+      "trust": {
+        "level": "curated",
+        "reviewed": true,
+        "reviewedAt": "2026-12-18",
+        "testedWith": "0.1.4 快照校验"
+      },
+      "install": {
+        "kind": "skill",
+        "name": "mcp-builder",
+        "scope": "global",
+        "remote": {
+          "repo": "anthropics/skills",
+          "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+          "path": "skills/mcp-builder",
+          "sha256": "a0b4e5814dbe789c12941a2d22d488fecffcacd94d4739139d6ea10946a7721a"
+        }
+      }
+    },
+    {
+      "id": "skill-skill-creator",
+      "kind": "skill",
+      "name": "Skill Creator",
+      "publisher": "Anthropic",
+      "version": "c82f95bc9d46",
+      "license": "Anthropic Skills 仓库条款（见来源）",
+      "summary": "创建、修改并评估新的 Skill，统一结构与验收方式。",
+      "description": "来自 Anthropic Agent Skills 仓库。适合把团队流程沉淀为可复用 Skill，包含结构设计、SKILL.md 编写、脚本组织与评测建议。该目录包含多个脚本，使用前请先审阅。",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator",
+        "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "sha256": "7e60fe3dacd929d3db999be781822b430b0f88372eaa8e0e0b1eb83bbc2b8d52"
+      },
+      "tags": ["skills", "authoring", "workflow", "evaluation"],
+      "permissions": ["作为提示词载入 Skill 内容", "运行本地辅助脚本", "读取本地 Skill 结构"],
+      "requires": ["DevEco Code 0.1.4 或更高版本", "Node.js 或 Python 运行环境"],
+      "risk": "生成的 Skill 可能包含脚本、外部引用或网络调用；安装到团队仓库前应逐项审阅并补充许可证信息。",
+      "trust": {
+        "level": "curated",
+        "reviewed": true,
+        "reviewedAt": "2026-12-18",
+        "testedWith": "0.1.4 快照校验"
+      },
+      "install": {
+        "kind": "skill",
+        "name": "skill-creator",
+        "scope": "global",
+        "remote": {
+          "repo": "anthropics/skills",
+          "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+          "path": "skills/skill-creator",
+          "sha256": "7e60fe3dacd929d3db999be781822b430b0f88372eaa8e0e0b1eb83bbc2b8d52"
+        }
+      }
+    },
+    {
+      "id": "skill-pdf",
+      "kind": "skill",
+      "name": "PDF Processing",
+      "publisher": "Anthropic",
+      "version": "c82f95bc9d46",
+      "license": "见来源目录 LICENSE.txt",
+      "summary": "读取、拆分、合并、填写表单、OCR 与生成 PDF 文档。",
+      "description": "来自 Anthropic Agent Skills 仓库。适合提取 PDF 文本和表格、处理表单、合并拆分、加密解密、提取图片与扫描件 OCR。目录内含脚本，通常需要 Python 和对应 PDF 工具。",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pdf",
+        "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "sha256": "cce0bc588dd3a3677ce37c2bfba26242e121e2e85838dd9decb93bb61166a1d0"
+      },
+      "tags": ["pdf", "documents", "ocr", "forms"],
+      "permissions": ["作为提示词载入 Skill 内容", "运行本地脚本处理文件", "读取或写入 PDF"],
+      "requires": ["DevEco Code 0.1.4 或更高版本", "Python 环境", "常用 PDF 处理工具"],
+      "risk": "PDF 中可能包含敏感内容，处理脚本通常需要读写本地文件。请先审阅 SKILL.md 与脚本，并只在最小必要目录中运行。",
+      "trust": {
+        "level": "curated",
+        "reviewed": true,
+        "reviewedAt": "2026-12-18",
+        "testedWith": "0.1.4 快照校验"
+      },
+      "install": {
+        "kind": "skill",
+        "name": "pdf",
+        "scope": "global",
+        "remote": {
+          "repo": "anthropics/skills",
+          "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+          "path": "skills/pdf",
+          "sha256": "cce0bc588dd3a3677ce37c2bfba26242e121e2e85838dd9decb93bb61166a1d0"
+        }
+      }
+    },
+    {
+      "id": "skill-openai-playwright",
+      "kind": "skill",
+      "name": "Playwright Browser Testing",
+      "publisher": "OpenAI",
+      "version": "49f948faa925",
+      "license": "未声明（见来源仓库）",
+      "summary": "使用 Playwright 驱动浏览器完成页面检查、交互与端到端测试。",
+      "description": "来自 OpenAI 社区 Skill 目录。适合本地 Web 验收、交互脚本和端到端测试。目录内含脚本，安装前请阅读 SKILL.md 与脚本。该条目来自社区目录，未经过本项目的逐行人工复核。",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright",
+        "ref": "49f948faa9258a0c61caceaf225e179651397431",
+        "commit": "49f948faa9258a0c61caceaf225e179651397431",
+        "sha256": "8c424e125715b9b3c4cb578513feb3943d31fcc49d31b987ad874e2f84f71059"
+      },
+      "tags": ["testing", "browser", "playwright", "e2e"],
+      "permissions": ["作为提示词载入 Skill 内容", "运行本地脚本", "控制浏览器"],
+      "requires": ["DevEco Code 0.1.4 或更高版本", "Node.js", "Playwright"],
+      "risk": "社区条目未经过本项目人工复核，脚本可能启动浏览器并访问页面。请先阅读源码与许可证，再决定是否安装。",
+      "trust": {
+        "level": "community",
+        "reviewed": false,
+        "testedWith": "0.1.4 快照校验（未人工复核）"
+      },
+      "install": {
+        "kind": "skill",
+        "name": "playwright",
+        "scope": "global",
+        "remote": {
+          "repo": "openai/skills",
+          "ref": "49f948faa9258a0c61caceaf225e179651397431",
+          "path": "skills/.curated/playwright",
+          "sha256": "8c424e125715b9b3c4cb578513feb3943d31fcc49d31b987ad874e2f84f71059"
+        }
+      }
+    },
+    {
+      "id": "skill-security-best-practices",
+      "kind": "skill",
+      "name": "Security Best Practices",
+      "publisher": "OpenAI",
+      "version": "49f948faa925",
+      "license": "未声明（见来源仓库）",
+      "summary": "在实现与审查阶段应用安全基线，减少常见 Web 与依赖风险。",
+      "description": "来自 OpenAI 社区 Skill 目录。覆盖认证授权、输入校验、密钥管理、依赖供应链、日志与常见 Web 风险，适合在编码前建立检查清单或在发布前做安全审阅。该条目未经过本项目逐行人工复核。",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-best-practices",
+        "ref": "49f948faa9258a0c61caceaf225e179651397431",
+        "commit": "49f948faa9258a0c61caceaf225e179651397431",
+        "sha256": "6f2fb6f5c54254ad8bde166bccf4e140904c5410d33a089b7a0f7e51d01ef434"
+      },
+      "tags": ["security", "review", "web", "supply-chain"],
+      "permissions": ["作为提示词载入 Skill 内容", "读取附带的参考资料"],
+      "requires": ["DevEco Code 0.1.4 或更高版本", "能够访问 GitHub"],
+      "risk": "安全建议不能替代专业审计。社区条目未经过本项目人工复核，应用前请结合项目威胁模型、合规要求与依赖许可证判断。",
+      "trust": {
+        "level": "community",
+        "reviewed": false,
+        "testedWith": "0.1.4 快照校验（未人工复核）"
+      },
+      "install": {
+        "kind": "skill",
+        "name": "security-best-practices",
+        "scope": "global",
+        "remote": {
+          "repo": "openai/skills",
+          "ref": "49f948faa9258a0c61caceaf225e179651397431",
+          "path": "skills/.curated/security-best-practices",
+          "sha256": "6f2fb6f5c54254ad8bde166bccf4e140904c5410d33a089b7a0f7e51d01ef434"
+        }
+      }
+    },
+    {
+      "id": "skill-frontend-design-review",
+      "kind": "skill",
+      "name": "Frontend Design Review",
+      "publisher": "Microsoft",
+      "version": "a50fc3f32c92",
+      "license": "MIT",
+      "summary": "从可访问性、响应式、排版、状态与视觉一致性审查前端界面。",
+      "description": "来自 Microsoft Skills 仓库。适合在合并前检查页面结构、交互状态、可访问性、响应式断点与视觉一致性，并输出可执行的改进清单。",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/microsoft/skills/tree/a50fc3f32c922763fef923d8ce4623fd5badbf73/.github/skills/frontend-design-review",
+        "ref": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+        "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+        "sha256": "3acb9896f7a6f1d0b2fd6cc2165f72249504c09efcd2338cf0ba3faf0ce7d598"
+      },
+      "tags": ["design", "review", "accessibility", "frontend"],
+      "permissions": ["作为提示词载入 Skill 内容", "读取附带的审查清单"],
+      "requires": ["DevEco Code 0.1.4 或更高版本", "能够访问 GitHub"],
+      "risk": "审查结论需要结合真实页面与目标用户验证；Skill 不会自动修改代码，也不会替代人工可用性测试。",
+      "trust": {
+        "level": "curated",
+        "reviewed": true,
+        "reviewedAt": "2026-12-18",
+        "testedWith": "0.1.4 快照校验"
+      },
+      "install": {
+        "kind": "skill",
+        "name": "frontend-design-review",
+        "scope": "global",
+        "remote": {
+          "repo": "microsoft/skills",
+          "ref": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+          "path": ".github/skills/frontend-design-review",
+          "sha256": "3acb9896f7a6f1d0b2fd6cc2165f72249504c09efcd2338cf0ba3faf0ce7d598"
+        }
+      }
+    },
+    {
+      "id": "skill-github-issue-creator",
+      "kind": "skill",
+      "name": "GitHub Issue Creator",
+      "publisher": "Microsoft",
+      "version": "a50fc3f32c92",
+      "license": "MIT",
+      "summary": "把需求、缺陷与复现步骤整理成结构清晰的 GitHub Issue。",
+      "description": "来自 Microsoft Skills 仓库。适合把零散讨论整理为包含背景、复现步骤、期望行为、验收标准和标签建议的 Issue，便于社区协作与后续追踪。",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/microsoft/skills/tree/a50fc3f32c922763fef923d8ce4623fd5badbf73/.github/skills/github-issue-creator",
+        "ref": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+        "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+        "sha256": "e5afcbedb4e1ceba84822371c8c64611e8483ca23e2dd11e54b9398ffa6f65bc"
+      },
+      "tags": ["github", "issues", "community", "workflow"],
+      "permissions": ["作为提示词载入 Skill 内容", "读取附带的模板"],
+      "requires": ["DevEco Code 0.1.4 或更高版本", "GitHub 账号（发布时）"],
+      "risk": "生成的 Issue 可能包含日志、路径或复现数据；发布前请移除令牌、个人信息与未公开的安全细节。",
+      "trust": {
+        "level": "curated",
+        "reviewed": true,
+        "reviewedAt": "2026-12-18",
+        "testedWith": "0.1.4 快照校验"
+      },
+      "install": {
+        "kind": "skill",
+        "name": "github-issue-creator",
+        "scope": "global",
+        "remote": {
+          "repo": "microsoft/skills",
+          "ref": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+          "path": ".github/skills/github-issue-creator",
+          "sha256": "e5afcbedb4e1ceba84822371c8c64611e8483ca23e2dd11e54b9398ffa6f65bc"
+        }
+      }
+    },
+    {
+      "id": "skill-web-perf",
+      "kind": "skill",
+      "name": "Web Performance",
+      "publisher": "Cloudflare",
+      "version": "632f781b4a1f",
+      "license": "Apache-2.0",
+      "summary": "分析并改进 Web 性能，覆盖加载、缓存、渲染与网络开销。",
+      "description": "来自 Cloudflare Skills 仓库。适合定位 Core Web Vitals、资源加载、缓存策略、渲染路径与网络开销问题，并给出可验证的优化顺序。",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/cloudflare/skills/tree/632f781b4a1f889050af7dbf70e83375135ba1ad/skills/web-perf",
+        "ref": "632f781b4a1f889050af7dbf70e83375135ba1ad",
+        "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
+        "sha256": "95a56cba88141e7ed0cde6971fc9fa20a8edf385da3eb7675c6fd74d28593fef"
+      },
+      "tags": ["performance", "web", "caching", "core-web-vitals"],
+      "permissions": ["作为提示词载入 Skill 内容", "读取附带的参考指标"],
+      "requires": ["DevEco Code 0.1.4 或更高版本", "可运行性能测量的目标环境"],
+      "risk": "性能结论依赖真实网络、设备和数据；应用优化前请先建立基线并确认不会破坏缓存或安全策略。",
+      "trust": {
+        "level": "curated",
+        "reviewed": true,
+        "reviewedAt": "2026-12-18",
+        "testedWith": "0.1.4 快照校验"
+      },
+      "install": {
+        "kind": "skill",
+        "name": "web-perf",
+        "scope": "global",
+        "remote": {
+          "repo": "cloudflare/skills",
+          "ref": "632f781b4a1f889050af7dbf70e83375135ba1ad",
+          "path": "skills/web-perf",
+          "sha256": "95a56cba88141e7ed0cde6971fc9fa20a8edf385da3eb7675c6fd74d28593fef"
+        }
+      }
+    },
+    {
+      "id": "skill-supabase-postgres-best-practices",
+      "kind": "skill",
+      "name": "Supabase Postgres Best Practices",
+      "publisher": "Supabase",
+      "version": "c9be0e931b79",
+      "license": "MIT",
+      "summary": "面向 Supabase Postgres 的表设计、索引、RLS、查询与迁移最佳实践。",
+      "description": "来自 Supabase Agent Skills 仓库。适合设计表结构、索引与行级安全策略，检查查询性能、迁移顺序和常见 Postgres 陷阱。",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/supabase/agent-skills/tree/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices",
+        "ref": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+        "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+        "sha256": "8e292214f6cf7f97ea8c9504cd7e6ebdb3b83bcbe4b3e9b763e2783ba1b46308"
+      },
+      "tags": ["supabase", "postgres", "database", "rls"],
+      "permissions": ["作为提示词载入 Skill 内容", "读取附带的 SQL 参考"],
+      "requires": ["DevEco Code 0.1.4 或更高版本", "Supabase/Postgres 项目上下文"],
+      "risk": "数据库建议可能触及权限、数据迁移与生产性能；执行任何 SQL 前请先在测试环境验证并做好备份。",
+      "trust": {
+        "level": "curated",
+        "reviewed": true,
+        "reviewedAt": "2026-12-18",
+        "testedWith": "0.1.4 快照校验"
+      },
+      "install": {
+        "kind": "skill",
+        "name": "supabase-postgres-best-practices",
+        "scope": "global",
+        "remote": {
+          "repo": "supabase/agent-skills",
+          "ref": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+          "path": "skills/supabase-postgres-best-practices",
+          "sha256": "8e292214f6cf7f97ea8c9504cd7e6ebdb3b83bcbe4b3e9b763e2783ba1b46308"
+        }
+      }
+    },
+    {
+      "id": "skill-brainstorming",
+      "kind": "skill",
+      "name": "Brainstorming",
+      "publisher": "Jesse Vincent / obra",
+      "version": "522986dabe61",
+      "license": "MIT",
+      "summary": "在动手前通过结构化提问和方案对比澄清需求。",
+      "description": "来自 obra/superpowers 的技能集合。适合在需求模糊或方案分叉时展开结构化头脑风暴，明确约束、用户价值与取舍，避免过早收敛到单一实现。",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/brainstorming",
+        "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "sha256": "a57b1d8a99136e18155cc7aab956b8eac306ab13a733b7b02bbfd8185cf1b400"
+      },
+      "tags": ["planning", "brainstorming", "product", "discovery"],
+      "permissions": ["作为提示词载入 Skill 内容", "读取附带的参考资料"],
+      "requires": ["DevEco Code 0.1.4 或更高版本", "能够访问 GitHub"],
+      "risk": "头脑风暴输出不是需求确认；进入实现前仍需与干系人确认范围、优先级与验收标准。",
+      "trust": {
+        "level": "curated",
+        "reviewed": true,
+        "reviewedAt": "2026-12-18",
+        "testedWith": "0.1.4 快照校验"
+      },
+      "install": {
+        "kind": "skill",
+        "name": "brainstorming",
+        "scope": "global",
+        "remote": {
+          "repo": "obra/superpowers",
+          "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+          "path": "skills/brainstorming",
+          "sha256": "a57b1d8a99136e18155cc7aab956b8eac306ab13a733b7b02bbfd8185cf1b400"
+        }
+      }
+    },
+    {
+      "id": "skill-systematic-debugging",
+      "kind": "skill",
+      "name": "Systematic Debugging",
+      "publisher": "Jesse Vincent / obra",
+      "version": "522986dabe61",
+      "license": "MIT",
+      "summary": "从现象、复现、假设、证据到根因系统排查缺陷。",
+      "description": "来自 obra/superpowers 的技能集合。适合处理难以复现或多因素叠加的缺陷，通过缩小范围、建立证据链和验证假设来定位根因，减少凭直觉试错。",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging",
+        "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "sha256": "f42c67566b7003efc963f79bd780d2e787c8c3b508a7a987ab1ea5ed581c6c8e"
+      },
+      "tags": ["debugging", "testing", "diagnostics", "workflow"],
+      "permissions": ["作为提示词载入 Skill 内容", "运行本地诊断脚本"],
+      "requires": ["DevEco Code 0.1.4 或更高版本", "可复现问题的项目环境"],
+      "risk": "诊断脚本可能读取日志、环境变量或本地文件；共享诊断输出前请移除令牌、路径与个人信息。",
+      "trust": {
+        "level": "curated",
+        "reviewed": true,
+        "reviewedAt": "2026-12-18",
+        "testedWith": "0.1.4 快照校验"
+      },
+      "install": {
+        "kind": "skill",
+        "name": "systematic-debugging",
+        "scope": "global",
+        "remote": {
+          "repo": "obra/superpowers",
+          "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+          "path": "skills/systematic-debugging",
+          "sha256": "f42c67566b7003efc963f79bd780d2e787c8c3b508a7a987ab1ea5ed581c6c8e"
+        }
+      }
+    },
+    {
+      "id": "skill-test-driven-development",
+      "kind": "skill",
+      "name": "Test-Driven Development",
+      "publisher": "Jesse Vincent / obra",
+      "version": "522986dabe61",
+      "license": "MIT",
+      "summary": "以失败测试驱动实现，先定义行为与边界，再逐步重构。",
+      "description": "来自 obra/superpowers 的技能集合。适合在修改核心逻辑前先写出可失败的测试，明确输入、输出与边界条件，再以最小实现通过测试并重构。",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/test-driven-development",
+        "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "sha256": "d1cfe792f8feb34e23e3f2785f2df4a458acce62eece64e376727be4fd8af3aa"
+      },
+      "tags": ["testing", "tdd", "quality", "workflow"],
+      "permissions": ["作为提示词载入 Skill 内容", "读取附带的测试参考"],
+      "requires": ["DevEco Code 0.1.4 或更高版本", "项目已具备可运行的测试命令"],
+      "risk": "TDD 不能替代集成测试与人工验收；请确认测试覆盖真实边界，并避免为了通过测试而弱化断言。",
+      "trust": {
+        "level": "curated",
+        "reviewed": true,
+        "reviewedAt": "2026-12-18",
+        "testedWith": "0.1.4 快照校验"
+      },
+      "install": {
+        "kind": "skill",
+        "name": "test-driven-development",
+        "scope": "global",
+        "remote": {
+          "repo": "obra/superpowers",
+          "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+          "path": "skills/test-driven-development",
+          "sha256": "d1cfe792f8feb34e23e3f2785f2df4a458acce62eece64e376727be4fd8af3aa"
+        }
+      }
+    },
+    {
+      "id": "skill-writing-plans",
+      "kind": "skill",
+      "name": "Writing Plans",
+      "publisher": "Jesse Vincent / obra",
+      "version": "522986dabe61",
+      "license": "MIT",
+      "summary": "把复杂任务拆成可验证的计划，明确依赖、风险与验收标准。",
+      "description": "来自 obra/superpowers 的技能集合。适合在跨文件、跨模块或多阶段任务开始前建立执行计划，拆分可验证步骤，标注依赖、风险和回滚点。",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/writing-plans",
+        "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "sha256": "b5db0c10d399c5fcf1cc4a7b334b1e37d964dd5db270add1c379fa162b9e61f0"
+      },
+      "tags": ["planning", "workflow", "execution", "review"],
+      "permissions": ["作为提示词载入 Skill 内容", "读取附带的计划模板"],
+      "requires": ["DevEco Code 0.1.4 或更高版本", "能够访问 GitHub"],
+      "risk": "计划需要随实现反馈更新；不要把计划文本当作已完成工作的证明，仍应以测试和产物验收为准。",
+      "trust": {
+        "level": "curated",
+        "reviewed": true,
+        "reviewedAt": "2026-12-18",
+        "testedWith": "0.1.4 快照校验"
+      },
+      "install": {
+        "kind": "skill",
+        "name": "writing-plans",
+        "scope": "global",
+        "remote": {
+          "repo": "obra/superpowers",
+          "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+          "path": "skills/writing-plans",
+          "sha256": "b5db0c10d399c5fcf1cc4a7b334b1e37d964dd5db270add1c379fa162b9e61f0"
+        }
+      }
+    },
+    {
+      "id": "skill-vercel-react-best-practices",
+      "kind": "skill",
+      "name": "React Best Practices",
+      "publisher": "Vercel Labs",
+      "version": "18e8440f8e9e",
+      "license": "MIT",
+      "summary": "Vercel 维护的 React 与 Next.js 性能与架构规则。",
+      "description": "来自 Vercel Labs Agent Skills 仓库。覆盖组件边界、数据获取、渲染模式、打包体积与常见性能陷阱，适合 React/Next.js 项目的实现与审查。目录文件较多，首次安装会下载完整规则集。",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices",
+        "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+        "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+        "sha256": "4e807266eeff95bd187eaf6bd7979f9d72516db7638934bde91c9fe105c863dc"
+      },
+      "tags": ["react", "nextjs", "performance", "frontend"],
+      "permissions": ["作为提示词载入 Skill 内容", "读取附带的规则集"],
+      "requires": ["DevEco Code 0.1.4 或更高版本", "React 或 Next.js 项目上下文"],
+      "risk": "规则集面向 React/Next.js；本项目官方 UI 使用 SolidJS，不能把这些建议直接套用到上游前端。应用前请确认框架与版本。",
+      "trust": {
+        "level": "curated",
+        "reviewed": true,
+        "reviewedAt": "2026-12-18",
+        "testedWith": "0.1.4 快照校验"
+      },
+      "install": {
+        "kind": "skill",
+        "name": "vercel-react-best-practices",
+        "scope": "global",
+        "remote": {
+          "repo": "vercel-labs/agent-skills",
+          "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+          "path": "skills/react-best-practices",
+          "sha256": "4e807266eeff95bd187eaf6bd7979f9d72516db7638934bde91c9fe105c863dc"
+        }
+      }
+    },
+    {
+      "id": "skill-web-design-guidelines",
+      "kind": "skill",
+      "name": "Web Design Guidelines",
+      "publisher": "Vercel Labs",
+      "version": "18e8440f8e9e",
+      "license": "未声明（见来源仓库）",
+      "summary": "按 Web 界面设计准则检查布局、排版、色彩、动效与可访问性。",
+      "description": "来自 Vercel Labs Agent Skills 仓库。适合在界面实现后检查布局、排版、色彩、动效、可访问性与响应式表现。该条目未声明许可证，且未经过本项目逐行人工复核。",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/web-design-guidelines",
+        "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+        "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+        "sha256": "ca7ef3fccadee7432cd598dfb656374cfd28ed82b14c0970bbbac521e789f219"
+      },
+      "tags": ["design", "review", "accessibility", "web"],
+      "permissions": ["作为提示词载入 Skill 内容", "读取附带的准则"],
+      "requires": ["DevEco Code 0.1.4 或更高版本", "可访问的页面或设计稿"],
+      "risk": "社区条目未经过本项目人工复核且未声明许可证。使用或再分发前请向来源确认授权，并结合真实用户测试判断。",
+      "trust": {
+        "level": "community",
+        "reviewed": false,
+        "testedWith": "0.1.4 快照校验（未人工复核）"
+      },
+      "install": {
+        "kind": "skill",
+        "name": "web-design-guidelines",
+        "scope": "global",
+        "remote": {
+          "repo": "vercel-labs/agent-skills",
+          "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+          "path": "skills/web-design-guidelines",
+          "sha256": "ca7ef3fccadee7432cd598dfb656374cfd28ed82b14c0970bbbac521e789f219"
+        }
+      }
+    }
+  ]
+}

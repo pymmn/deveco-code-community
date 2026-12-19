@@ -1,0 +1,88 @@
+name: Bug report
+description: Report a reproducible wrapper, packaging, or extension-center bug.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include credentials, tokens, private source code, or personal data.
+        Security vulnerabilities must use the private advisory link, not this form.
+
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Affected surface
+      options:
+        - Desktop
+        - WebUI
+        - Extension center
+        - NSIS installer
+        - Portable executable
+        - Source build / bootstrap
+        - Documentation or release metadata
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Wrapper version
+      description: For example 0.1.5.
+      placeholder: 0.1.5
+    validations:
+      required: true
+
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and architecture
+      placeholder: Windows 11 24H2, x64
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: Use synthetic data and a minimal project when possible.
+      placeholder: |
+        1. Start ...
+        2. Open ...
+        3. Click ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized logs or screenshots
+      description: Remove tokens, account identifiers, local paths, and source code.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submission checks
+      options:
+        - label: I searched existing issues and the FAQ.
+          required: true
+        - label: I removed secrets and personal data from the report.
+          required: true
+        - label: This is not a security vulnerability.
+          required: true
+

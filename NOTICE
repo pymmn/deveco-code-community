@@ -1,0 +1,48 @@
+DevEco Code Community Desktop
+Copyright (c) 2026 DevEco Code Community contributors
+
+This repository is an unofficial community desktop and WebUI wrapper for
+DevEco Code. It is not affiliated with, endorsed by, sponsored by, or operated
+by Huawei Technologies Co., Ltd., DevEco Code upstream maintainers, or their
+affiliates. The names DevEco, DevEco Code, DevEco Studio, HUAWEI, and
+HarmonyOS are used only to describe factual compatibility and origin.
+
+Original community wrapper code is licensed under the Apache License 2.0.
+See LICENSE and LICENSING.md.
+
+Upstream attribution
+--------------------
+
+DevEco Code
+Copyright (c) 2025-present DevEco Code Contributors
+
+DevEco Code is distributed under the Apache License 2.0 and is derived from
+OpenCode (https://github.com/anomalyco/opencode), Copyright (c) 2025 opencode.
+The upstream MIT notice is preserved in LICENSES/MIT.txt.
+
+This project builds a desktop entry point, Electron bridge, extension center,
+and a set of incremental compatibility patches around the upstream SolidJS UI.
+The generated UI used by distributed builds therefore contains modifications
+for desktop integration, community branding, titlebar behavior, and theme
+selection. These modifications are documented in app/patches/ and the public
+Git history.
+
+The complete upstream NOTICE, including its third-party component list, is
+reproduced in third_party/deveco-code/NOTICE. The corresponding upstream
+license, licensing policy, and MIT notice are reproduced under
+third_party/deveco-code/.
+
+Runtime distribution
+--------------------
+
+The Windows x64 DevEco Code runtime is not committed to this source repository.
+It is distributed as a separately versioned GitHub Release asset together with
+its own LICENSE, LICENSING.md, NOTICE, and LICENSES/MIT.txt.
+
+Third-party components
+----------------------
+
+Third-party components retain their respective copyrights and licenses.
+See THIRD_PARTY_NOTICES.md for the project-level inventory and
+third_party/deveco-code/NOTICE for the full upstream component list.
+

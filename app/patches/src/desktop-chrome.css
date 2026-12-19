@@ -1,0 +1,535 @@
+.deveco-extensions-shortcut {
+  --deveco-entry-signal: #6e5ae6;
+  --deveco-entry-bg: color-mix(in srgb, var(--v2-background-bg-layer-02, #e7e7e8) 82%, transparent);
+  --deveco-entry-line: color-mix(
+    in srgb,
+    var(--deveco-entry-signal) 30%,
+    var(--v2-border-border-base, rgba(0, 0, 0, 0.14))
+  );
+  display: inline-flex;
+  height: 26px;
+  align-items: center;
+  gap: 6px;
+  margin-right: 6px;
+  padding: 0 7px;
+  border: 1px solid var(--deveco-entry-line);
+  border-radius: 6px;
+  background: var(--deveco-entry-bg);
+  color: var(--v2-text-text-base, #242426);
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 540;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  -webkit-app-region: no-drag;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04),
+    inset 0 0 14px color-mix(in srgb, var(--deveco-entry-signal) 5%, transparent);
+  animation: deveco-extensions-entry-in 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition:
+    border-color 130ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 130ms cubic-bezier(0.23, 1, 0.32, 1),
+    color 130ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+:root[data-color-scheme="dark"] .deveco-extensions-shortcut {
+  --deveco-entry-signal: #a79bff;
+  --deveco-entry-bg: color-mix(in srgb, var(--v2-background-bg-layer-02, #242629) 72%, transparent);
+  --deveco-entry-line: color-mix(
+    in srgb,
+    var(--deveco-entry-signal) 28%,
+    var(--v2-border-border-base, rgba(255, 255, 255, 0.12))
+  );
+  color: var(--v2-text-text-base, #e7e7e8);
+}
+
+.deveco-extensions-shortcut svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  fill: none;
+  stroke: var(--deveco-entry-signal);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.35;
+}
+
+.deveco-extensions-shortcut__label {
+  line-height: 1;
+}
+
+.deveco-extensions-shortcut__badge {
+  display: inline-flex;
+  height: 16px;
+  align-items: center;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--deveco-entry-signal) 12%, transparent);
+  color: var(--deveco-entry-signal);
+  font-size: 9px;
+  font-weight: 620;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.deveco-extensions-shortcut:hover {
+  border-color: color-mix(in srgb, var(--deveco-entry-signal) 56%, transparent);
+  background: color-mix(
+    in srgb,
+    var(--deveco-entry-signal) 8%,
+    var(--v2-background-bg-layer-02, #242629)
+  );
+}
+
+.deveco-extensions-shortcut:active {
+  transform: translateY(0.5px);
+}
+
+.deveco-extensions-shortcut:focus-visible {
+  outline: 2px solid var(--deveco-entry-signal);
+  outline-offset: 2px;
+}
+
+.deveco-extensions-shortcut:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+@keyframes deveco-extensions-entry-in {
+  from {
+    opacity: 0;
+    transform: translateY(-2px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 960px) {
+  .deveco-extensions-shortcut__badge {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deveco-extensions-shortcut {
+    animation: none;
+    transition: none;
+  }
+
+  .deveco-extensions-shortcut:active {
+    transform: none;
+  }
+}
+
+.deveco-account-shortcut {
+  --deveco-account-signal: #d39a34;
+  --deveco-account-bg: color-mix(in srgb, var(--v2-background-bg-layer-02, #e7e7e8) 82%, transparent);
+  --deveco-account-line: color-mix(
+    in srgb,
+    var(--deveco-account-signal) 34%,
+    var(--v2-border-border-base, rgba(0, 0, 0, 0.14))
+  );
+  display: inline-flex;
+  height: 26px;
+  align-items: center;
+  gap: 6px;
+  margin-right: 4px;
+  padding: 0 7px;
+  border: 1px solid var(--deveco-account-line);
+  border-radius: 6px;
+  background: var(--deveco-account-bg);
+  color: var(--v2-text-text-base, #242426);
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 540;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  -webkit-app-region: no-drag;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04),
+    inset 0 0 14px color-mix(in srgb, var(--deveco-account-signal) 6%, transparent);
+  animation: deveco-extensions-entry-in 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition:
+    border-color 130ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 130ms cubic-bezier(0.23, 1, 0.32, 1),
+    color 130ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+:root[data-color-scheme="dark"] .deveco-account-shortcut {
+  --deveco-account-bg: color-mix(in srgb, var(--v2-background-bg-layer-02, #242629) 72%, transparent);
+  color: var(--v2-text-text-base, #e7e7e8);
+}
+
+.deveco-account-shortcut.is-signed-in {
+  --deveco-account-signal: #46b985;
+}
+
+.deveco-account-shortcut svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  fill: none;
+  stroke: var(--deveco-account-signal);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.35;
+}
+
+.deveco-account-shortcut__short {
+  display: none;
+}
+
+.deveco-account-shortcut__dot {
+  display: none;
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 999px;
+  background: var(--deveco-account-signal);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--deveco-account-signal) 18%, transparent);
+}
+
+.deveco-account-shortcut__dot.is-visible {
+  display: inline-block;
+}
+
+.deveco-account-shortcut__dot.is-pending {
+  display: inline-block;
+  animation: deveco-account-dot-pulse 1.2s ease-in-out infinite;
+}
+
+.deveco-account-shortcut:hover {
+  border-color: color-mix(in srgb, var(--deveco-account-signal) 58%, transparent);
+  background: color-mix(
+    in srgb,
+    var(--deveco-account-signal) 8%,
+    var(--v2-background-bg-layer-02, #242629)
+  );
+}
+
+.deveco-account-shortcut:active {
+  transform: translateY(0.5px);
+}
+
+.deveco-account-shortcut:focus-visible {
+  outline: 2px solid var(--deveco-account-signal);
+  outline-offset: 2px;
+}
+
+.deveco-account-shortcut:disabled {
+  cursor: progress;
+  opacity: 0.72;
+}
+
+.deveco-account-dialog {
+  width: auto;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--v2-text-text-base, #e7e7e8);
+}
+
+.deveco-account-dialog::backdrop {
+  background: rgba(3, 5, 10, 0.64);
+  backdrop-filter: blur(5px);
+}
+
+.deveco-account-card {
+  display: flex;
+  width: min(430px, calc(100vw - 40px));
+  max-height: min(82vh, 640px);
+  flex-direction: column;
+  overflow: auto;
+  border: 1px solid color-mix(in srgb, var(--v2-border-border-base, rgba(255, 255, 255, 0.12)) 82%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--v2-background-bg-layer-01, #17191d) 97%, transparent);
+  box-shadow:
+    0 28px 90px rgba(0, 0, 0, 0.46),
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+  animation: deveco-account-dialog-in 170ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.deveco-account-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid color-mix(in srgb, var(--v2-border-border-base, rgba(255, 255, 255, 0.12)) 62%, transparent);
+}
+
+.deveco-account-head > svg {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  padding: 7px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgba(167, 155, 255, 0.22), rgba(110, 90, 230, 0.1));
+  fill: none;
+  stroke: #a79bff;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.35;
+  box-shadow: 0 0 0 1px rgba(167, 155, 255, 0.16) inset;
+}
+
+.deveco-account-heading {
+  min-width: 0;
+  flex: 1;
+}
+
+.deveco-account-heading h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 640;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+}
+
+.deveco-account-heading p {
+  margin: 3px 0 0;
+  color: var(--v2-text-text-weak, #9b9ba3);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.deveco-account-icon-button {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--v2-text-text-weak, #9b9ba3);
+  cursor: pointer;
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.deveco-account-icon-button:hover {
+  background: color-mix(in srgb, var(--v2-text-text-base, #e7e7e8) 8%, transparent);
+  color: var(--v2-text-text-base, #e7e7e8);
+}
+
+.deveco-account-icon-button:focus-visible {
+  outline: 2px solid #a79bff;
+  outline-offset: 1px;
+}
+
+.deveco-account-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 20px 18px;
+}
+
+.deveco-account-state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 610;
+}
+
+.deveco-account-state-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 999px;
+  background: #d39a34;
+  box-shadow: 0 0 0 3px rgba(211, 154, 52, 0.12);
+}
+
+.deveco-account-state-dot.is-signed-in {
+  background: #46b985;
+  box-shadow: 0 0 0 3px rgba(70, 185, 133, 0.14);
+}
+
+.deveco-account-state-dot.is-pending {
+  animation: deveco-account-dot-pulse 1.2s ease-in-out infinite;
+}
+
+.deveco-account-description,
+.deveco-account-note {
+  margin: 0;
+  color: var(--v2-text-text-weak, #a5a5ad);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.deveco-account-note {
+  color: color-mix(in srgb, var(--v2-text-text-weak, #a5a5ad) 78%, transparent);
+  font-size: 11.5px;
+}
+
+.deveco-account-error {
+  margin: 0;
+  padding: 9px 10px;
+  border: 1px solid rgba(225, 100, 100, 0.24);
+  border-radius: 8px;
+  background: rgba(225, 100, 100, 0.08);
+  color: #f0a3a3;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.deveco-account-error.is-success {
+  border-color: rgba(70, 185, 133, 0.24);
+  background: rgba(70, 185, 133, 0.08);
+  color: #8fd8b7;
+}
+
+.deveco-account-progress {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 11px;
+  border: 1px solid rgba(167, 155, 255, 0.22);
+  border-radius: 8px;
+  background: rgba(110, 90, 230, 0.08);
+  color: #c9c2ff;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.deveco-account-progress.is-success {
+  border-color: rgba(70, 185, 133, 0.24);
+  background: rgba(70, 185, 133, 0.08);
+  color: #9addbd;
+}
+
+.deveco-account-progress[hidden],
+.deveco-account-error[hidden] {
+  display: none;
+}
+
+.deveco-account-spinner {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  border: 1.5px solid rgba(201, 194, 255, 0.24);
+  border-top-color: #c9c2ff;
+  border-radius: 999px;
+  animation: deveco-account-spin 0.85s linear infinite;
+}
+
+.deveco-account-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 13px 20px 18px;
+  border-top: 1px solid color-mix(in srgb, var(--v2-border-border-base, rgba(255, 255, 255, 0.12)) 62%, transparent);
+}
+
+.deveco-account-button {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 590;
+  line-height: 1;
+}
+
+.deveco-account-button.is-ghost {
+  border-color: color-mix(in srgb, var(--v2-border-border-base, rgba(255, 255, 255, 0.12)) 82%, transparent);
+  background: transparent;
+  color: var(--v2-text-text-base, #e7e7e8);
+}
+
+.deveco-account-button.is-ghost:hover {
+  background: color-mix(in srgb, var(--v2-text-text-base, #e7e7e8) 7%, transparent);
+}
+
+.deveco-account-button.is-primary {
+  border-color: rgba(167, 155, 255, 0.36);
+  background: linear-gradient(180deg, #8b7cf6, #6e5ae6);
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(110, 90, 230, 0.24);
+}
+
+.deveco-account-button.is-primary:hover {
+  filter: brightness(1.06);
+}
+
+.deveco-account-button:focus-visible {
+  outline: 2px solid #a79bff;
+  outline-offset: 2px;
+}
+
+.deveco-account-button:disabled {
+  cursor: progress;
+  opacity: 0.62;
+  filter: saturate(0.7);
+}
+
+@keyframes deveco-account-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes deveco-account-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes deveco-account-dot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.42;
+  }
+}
+
+@media (max-width: 1100px) {
+  .deveco-account-shortcut__full {
+    display: none;
+  }
+
+  .deveco-account-shortcut__short {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deveco-account-shortcut,
+  .deveco-account-card {
+    animation: none;
+    transition: none;
+  }
+
+  .deveco-account-shortcut:active {
+    transform: none;
+  }
+
+  .deveco-account-spinner,
+  .deveco-account-state-dot.is-pending,
+  .deveco-account-shortcut__dot.is-pending {
+    animation: none;
+  }
+}

@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "name": "DevEco Code Community 精选目录",
+  "items": [
+    {
+      "id": "mcp-playwright",
+      "kind": "mcp",
+      "name": "Playwright MCP",
+      "publisher": "Microsoft",
+      "version": "latest",
+      "license": "Apache-2.0",
+      "summary": "用可访问性快照驱动浏览器，完成页面检查、表单操作与端到端验证。",
+      "description": "启动 Microsoft 维护的 Playwright MCP 本地进程。它会控制浏览器、读取页面结构并执行交互，适合本地 WebUI 验收与自动化测试。请只在可信项目中使用，并在需要时限制可访问的页面范围。",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/microsoft/playwright-mcp",
+        "ref": "main"
+      },
+      "tags": ["browser", "automation", "testing"],
+      "permissions": ["启动本地进程", "控制浏览器", "访问网络", "读取页面内容"],
+      "requires": ["Node.js 18 或更高版本", "npx"],
+      "risk": "该服务可以控制浏览器并读取页面数据，请勿把包含敏感凭据的会话暴露给不可信页面。",
+      "trust": {
+        "level": "curated",
+        "reviewed": true
+      },
+      "install": {
+        "kind": "mcp",
+        "name": "playwright",
+        "scope": "global",
+        "config": {
+          "type": "local",
+          "command": ["npx", "-y", "@playwright/mcp@latest"],
+          "enabled": true,
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "mcp-chrome-devtools",
+      "kind": "mcp",
+      "name": "Chrome DevTools MCP",
+      "publisher": "Google Chrome DevTools",
+      "version": "latest",
+      "license": "BSD-3-Clause",
+      "summary": "通过 Chrome DevTools 协议检查页面、网络请求、控制台与性能。",
+      "description": "启动 Google 维护的 chrome-devtools-mcp。它面向真实 Chrome 的调试能力，适合排查前端渲染、网络与性能问题。首次使用通常需要本机安装 Chrome。",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+        "ref": "main"
+      },
+      "tags": ["browser", "debugging", "performance"],
+      "permissions": ["启动本地进程", "控制 Chrome", "读取网络与控制台", "访问网络"],
+      "requires": ["Node.js 22 或更高版本", "Chrome"],
+      "risk": "调试通道可以读取页面内容、网络请求与控制台输出。请关闭包含敏感信息的浏览器会话后再使用。",
+      "trust": {
+        "level": "curated",
+        "reviewed": true
+      },
+      "install": {
+        "kind": "mcp",
+        "name": "chrome-devtools",
+        "scope": "global",
+        "config": {
+          "type": "local",
+          "command": ["npx", "-y", "chrome-devtools-mcp@latest"],
+          "enabled": true,
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "mcp-context7",
+      "kind": "mcp",
+      "name": "Context7",
+      "publisher": "Upstash",
+      "version": "latest",
+      "license": "MIT",
+      "summary": "按库名检索较新的文档与代码示例，减少过时 API 猜测。",
+      "description": "接入 Upstash 维护的 Context7 文档服务。适合查询框架、SDK 与库的最新用法。服务会访问远程文档索引；无需 API Key 即可开始，配额与条款以服务方说明为准。",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/upstash/context7",
+        "ref": "master"
+      },
+      "tags": ["docs", "research", "reference"],
+      "permissions": ["启动本地进程", "访问远程文档索引", "访问网络"],
+      "requires": ["Node.js", "npx"],
+      "risk": "查询内容会发送到第三方文档服务。不要在其中粘贴私有源码、密钥或未公开接口。",
+      "trust": {
+        "level": "curated",
+        "reviewed": true
+      },
+      "install": {
+        "kind": "mcp",
+        "name": "context7",
+        "scope": "global",
+        "config": {
+          "type": "local",
+          "command": ["npx", "-y", "@upstash/context7-mcp@latest"],
+          "enabled": true,
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "mcp-github",
+      "kind": "mcp",
+      "name": "GitHub MCP",
+      "publisher": "GitHub",
+      "version": "v2",
+      "license": "MIT",
+      "summary": "读取仓库、Issue、PR、Actions 与代码搜索，把 GitHub 上下文接入会话。",
+      "description": "接入 GitHub 官方远程 MCP Server。它适合查看仓库结构、搜索代码、整理 Issue/PR、检查 Actions 和发布流程。远程模式不需要本地进程，首次连接时由 GitHub 完成 OAuth 授权。",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/github/github-mcp-server",
+        "ref": "main"
+      },
+      "tags": ["github", "git", "issues", "pull-requests", "actions"],
+      "permissions": ["读取仓库与代码", "读取或修改 Issue/PR", "读取 Actions 与安全信息", "访问 GitHub API"],
+      "requires": ["GitHub 账号", "OAuth 授权"],
+      "risk": "授权后服务可访问账号有权访问的仓库与组织数据。建议按最小仓库范围授权，并避免把私密代码或令牌粘贴到不受信任的会话中。",
+      "trust": {
+        "level": "curated",
+        "reviewed": true
+      },
+      "install": {
+        "kind": "mcp",
+        "name": "github",
+        "scope": "global",
+        "config": {
+          "type": "remote",
+          "url": "https://api.githubcopilot.com/mcp/",
+          "enabled": true,
+          "timeout": 20000
+        }
+      }
+    },
+    {
+      "id": "mcp-figma",
+      "kind": "mcp",
+      "name": "Figma MCP",
+      "publisher": "Figma",
+      "version": "beta",
+      "license": "Figma Developer Terms",
+      "summary": "读取 Figma 设计上下文、组件与变量，把设计系统直接带入实现流程。",
+      "description": "接入 Figma 官方远程 MCP Server（Beta）。它适合根据选中画板生成界面、读取设计与代码连接信息，并在支持时写回画布。当前能力与席位、文件权限和 Figma 账号策略有关。",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/figma/mcp-server-guide",
+        "ref": "main"
+      },
+      "tags": ["figma", "design", "frontend", "design-system"],
+      "permissions": ["读取设计文件与组件", "读取设计变量", "可能的画布写入", "访问 Figma 服务"],
+      "requires": ["Figma 账号", "对应文件访问权限", "OAuth 授权"],
+      "risk": "该服务处于 Beta，能读取设计文件并可能在远程模式下写入画布。请先确认文件权限、组织策略与 Figma AI 配额。",
+      "trust": {
+        "level": "curated",
+        "reviewed": true
+      },
+      "install": {
+        "kind": "mcp",
+        "name": "figma",
+        "scope": "global",
+        "config": {
+          "type": "remote",
+          "url": "https://mcp.figma.com/mcp",
+          "enabled": true,
+          "timeout": 20000
+        }
+      }
+    },
+    {
+      "id": "mcp-sentry",
+      "kind": "mcp",
+      "name": "Sentry MCP",
+      "publisher": "Sentry",
+      "version": "latest",
+      "license": "FSL-1.1-ALv2",
+      "summary": "查询错误、性能与发布信息，把线上问题上下文带入本地排查。",
+      "description": "接入 Sentry 官方远程 MCP Server。它适合按项目和环境查询异常、事件、Trace、发布记录与告警，帮助把线上错误和本地代码定位连接起来，首次连接需要 OAuth 授权。",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/getsentry/sentry-mcp",
+        "ref": "main"
+      },
+      "tags": ["sentry", "errors", "observability", "performance"],
+      "permissions": ["读取项目与事件", "读取错误与性能数据", "读取发布信息", "访问 Sentry 服务"],
+      "requires": ["Sentry 账号", "项目访问权限", "OAuth 授权"],
+      "risk": "服务会读取 Sentry 中的错误、堆栈与请求上下文，其中可能包含用户数据或令牌。请限制可访问组织与项目，并遵守 Sentry 数据留存策略。",
+      "trust": {
+        "level": "curated",
+        "reviewed": true
+      },
+      "install": {
+        "kind": "mcp",
+        "name": "sentry",
+        "scope": "global",
+        "config": {
+          "type": "remote",
+          "url": "https://mcp.sentry.dev/mcp",
+          "enabled": true,
+          "timeout": 20000
+        }
+      }
+    },
+    {
+      "id": "plugin-context-pruning",
+      "kind": "plugin",
+      "name": "Dynamic Context Pruning",
+      "publisher": "Tarquinen",
+      "version": "3.2.2",
+      "license": "AGPL-3.0-or-later",
+      "summary": "裁剪过期的工具输出，降低长会话的上下文占用。",
+      "description": "通过上游插件通道安装 @tarquinen/opencode-dcp。它会在会话中裁剪不再需要的工具输出，适合长任务。该插件为社区项目，代码会在上游运行时内执行；安装前请阅读其 README 与许可证。",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Tarquinen/opencode-dynamic-context-pruning",
+        "ref": "main"
+      },
+      "tags": ["context", "tokens", "session"],
+      "permissions": ["在运行时执行插件代码", "读取会话上下文", "改写工具输出"],
+      "requires": ["Node.js", "npm 网络访问", "上游 CLI"],
+      "risk": "第三方插件拥有运行时进程内的能力，并采用 AGPL-3.0-or-later 许可证。请先审阅源码与许可证，再决定是否安装。",
+      "trust": {
+        "level": "community",
+        "reviewed": false
+      },
+      "install": {
+        "kind": "plugin",
+        "spec": "@tarquinen/opencode-dcp",
+        "scope": "global"
+      }
+    },
+    {
+      "id": "plugin-plannotator",
+      "kind": "plugin",
+      "name": "Plannotator",
+      "publisher": "backnotprop",
+      "version": "0.29.32",
+      "license": "MIT OR Apache-2.0",
+      "summary": "把计划评审变成可视化批注流程，适合多人或高风险改动。",
+      "description": "通过上游插件通道安装 @plannotator/opencode。它为计划评审提供可视化批注与反馈界面。该插件为社区项目，安装与执行前请确认其前端、网络与权限行为。",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/backnotprop/plannotator",
+        "ref": "main"
+      },
+      "tags": ["planning", "review", "ui"],
+      "permissions": ["在运行时执行插件代码", "启动本地界面", "读取计划内容"],
+      "requires": ["Node.js", "npm 网络访问", "上游 CLI"],
+      "risk": "第三方插件可能启动额外界面并读取计划内容。请先审阅其权限与网络行为。",
+      "trust": {
+        "level": "community",
+        "reviewed": false
+      },
+      "install": {
+        "kind": "plugin",
+        "spec": "@plannotator/opencode",
+        "scope": "global"
+      }
+    }
+  ]
+}
