@@ -46,6 +46,20 @@ not runtime dependencies. The previously reported high-severity `tar`
 advisories are mitigated with an explicit `tar` `^8.1.10` override; packaging
 must be smoke-tested after any Electron Builder or `tar` update.
 
+GitHub Dependabot currently reports three open moderate alerts in that
+development chain:
+
+- `GHSA-c6wh-w8c3-cv3g` through `glob`;
+- `GHSA-c859-jr93-m5j4` through `minimatch`;
+- `GHSA-g3hv-75wg-m249` through `minimatch`.
+
+They are transitive dependencies of the pinned `electron-builder@26.18.0`
+packaging toolchain. The current audit suggests a breaking downgrade to
+`electron-builder@25.1.0`, not a compatible patch. Do not apply that downgrade
+without a full packaging smoke test. Keep the high/critical CI gate, track the
+upstream toolchain update, and keep the vulnerability count visible instead of
+claiming a zero-vulnerability build.
+
 CI fails on high or critical advisories:
 
 ```powershell

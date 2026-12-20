@@ -18,6 +18,8 @@ upstream DevEco Code runtime version.
 - Clarified Desktop random Basic Auth versus WebUI loopback-only no-auth mode.
 - Corrected the 0.1.3 historical-build statement and the Node.js 22+ source
   build requirement.
+- Documented the remaining moderate Dependabot advisories in the Electron
+  Builder development chain and why a breaking downgrade is not applied.
 
 ### Planned
 
