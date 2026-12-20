@@ -1,17 +1,17 @@
 {
-  "name": "deveco-desktop",
-  "productName": "DevEco Code",
+  "name": "tessera-workbench",
+  "productName": "Tessera Workbench",
   "version": "0.1.5",
-  "description": "Unofficial community desktop and WebUI shell for DevEco Code",
-  "author": "DevEco Code Community contributors",
+  "description": "Modular open-source desktop and WebUI workbench for the upstream DevEco Code runtime",
+  "author": "Tessera Workbench contributors",
   "license": "Apache-2.0",
-  "homepage": "https://github.com/pymmn/deveco-code-community",
+  "homepage": "https://github.com/pymmn/tessera-workbench",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/pymmn/deveco-code-community.git"
+    "url": "git+https://github.com/pymmn/tessera-workbench.git"
   },
   "bugs": {
-    "url": "https://github.com/pymmn/deveco-code-community/issues"
+    "url": "https://github.com/pymmn/tessera-workbench/issues"
   },
   "engines": {
     "node": ">=22"
@@ -34,8 +34,8 @@
     "electron-builder": "26.18.0"
   },
   "build": {
-    "appId": "com.deveco.desktop",
-    "productName": "DevEco Code",
+    "appId": "io.github.pymmn.TesseraWorkbench",
+    "productName": "Tessera Workbench",
     "asar": true,
     "compression": "maximum",
     "files": [
@@ -81,7 +81,7 @@
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
       "deleteAppDataOnUninstall": false,
-      "shortcutName": "DevEco Code"
+      "shortcutName": "Tessera Workbench"
     },
     "portable": {
       "artifactName": "${productName}-${version}-portable.${ext}"

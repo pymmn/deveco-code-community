@@ -1,6 +1,6 @@
 # Release history
 
-This page records the community wrapper's published iterations, historical
+This page records the wrapper's published iterations, historical
 artifact sizes, and SHA-256 values. It is intentionally independent from the
 upstream DevEco Code changelog.
 
@@ -14,6 +14,10 @@ The first public GitHub release is `v0.1.5`. Historical binaries below were
 created before the public repository existed. Their hashes and sizes are kept
 for auditability, but the original private development snapshots are not
 rewritten into synthetic Git history.
+
+> **Project rename:** the project was published as **DevEco Code Community
+> Desktop** through `v0.1.5` and was renamed to **Tessera Workbench** afterward.
+> Existing tags, asset filenames, hashes, and release binaries remain unchanged.
 
 > **v0.1.5 erratum (2026-12-20):** the published legal bundle contains an older
 > 1,351-byte copy of `third_party/deveco-code/LICENSING.md` with a broken
@@ -39,7 +43,7 @@ the original development cycle.
 
 GitHub normalizes spaces in uploaded release asset names to dots. The public
 0.1.5 assets therefore use `DevEco.Code-...`; local build outputs may retain the
-`DevEco Code-...` name. The hashes are unaffected by the rename.
+`DevEco Code-...` name. The hashes are unaffected by filename normalization.
 
 ### 0.1.5
 

@@ -47,7 +47,7 @@ function resolveExe() {
   }
 
   const error = new Error(
-    "未找到 deveco 可执行文件。请重新安装 DevEco Code Desktop，或设置环境变量 DEVECO_EXE 指向 deveco 可执行文件。",
+    "未找到 deveco 可执行文件。请重新安装 Tessera Workbench，或设置环境变量 DEVECO_EXE 指向 deveco 可执行文件。",
   )
   error.code = "DEVECO_NOT_FOUND"
   throw error

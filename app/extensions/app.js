@@ -25,7 +25,7 @@ const TAB_META = Object.freeze({
   },
   discover: {
     title: "发现扩展",
-    subtitle: "浏览社区精选与本地注册表，先核对来源、权限和风险，再决定是否安装。",
+    subtitle: "浏览精选目录与本地注册表，先核对来源、权限和风险，再决定是否安装。",
   },
 })
 
@@ -262,7 +262,7 @@ function recordError(scope, error) {
 
 function extensionApi() {
   const api = window.deveco && window.deveco.extensions
-  if (!api) throw new Error("桌面扩展桥接不可用，请从 DevEco Code Community 桌面端打开扩展中心。")
+  if (!api) throw new Error("桌面扩展桥接不可用，请从 Tessera Workbench 桌面端打开扩展中心。")
   return api
 }
 
@@ -1918,9 +1918,9 @@ function renderRegistryList() {
   }
   if (state.registry.items.length === 0) {
     renderEmptyState(container, {
-      mark: "D",
+      mark: "T",
       title: "目录中还没有条目",
-      description: "内置社区精选为空，或本地注册表没有可用条目。可点击“刷新目录”刷新。",
+      description: "内置精选目录为空，或本地注册表没有可用条目。可点击“刷新目录”刷新。",
       actionLabel: "刷新目录",
       onAction: () => loadRegistry({ quiet: false }),
     })

@@ -2,9 +2,9 @@
 
 ## Goals
 
-DevEco Code Community Desktop adds a secure desktop shell, a local browser
-mode, and a runtime extension center around the upstream DevEco Code runtime
-and SolidJS UI.
+Tessera Workbench adds a secure desktop shell, a local browser mode, and a
+runtime extension center around the upstream DevEco Code runtime and SolidJS
+UI. It was formerly published as DevEco Code Community Desktop through `v0.1.5`.
 
 The design deliberately:
 
@@ -81,7 +81,7 @@ Desktop-only UI additions:
 
 - titlebar extension-center entry;
 - account status/login control;
-- community branding;
+- Tessera Workbench branding;
 - window and theme integration.
 
 Business routing, state management, agent behavior, and upstream components
@@ -118,7 +118,9 @@ port forward, LAN/public reverse proxy, or an untrusted local process.
 
 ## Startup flow
 
-1. Electron loads settings from the application user-data directory.
+1. Electron migrates safe data from the legacy `DevEco Code` profile when the
+   new `Tessera Workbench` profile does not already exist, then loads settings
+   from the application user-data directory.
 2. The real main window is created and displays a local startup surface.
 3. Desktop mode generates a random Basic Auth secret; WebUI mode uses a
    loopback port without Basic Auth.
@@ -139,7 +141,7 @@ the public wrapper repository.
 
 1. copies desktop-only files into `upstream/packages/app`;
 2. applies anchor-based edits to existing upstream files;
-3. merges community themes while retaining upstream additions;
+3. merges project themes while retaining upstream additions;
 4. builds the upstream SolidJS app with the desktop entry point;
 5. verifies branding and link contracts;
 6. restores edited files and removes temporary files in `finally`.
@@ -158,7 +160,7 @@ The discovery catalog combines:
 
 Trust levels:
 
-- `curated`: selected by this community catalog;
+- `curated`: selected by the built-in Tessera Workbench catalog;
 - `community`: third-party source not fully reviewed;
 - `local`: user-maintained registry.
 
@@ -181,7 +183,7 @@ The login control calls a main-process account service. That service:
 6. triggers provider/model refresh.
 
 Passwords, cookies, and OAuth tokens are not exposed to the renderer or written
-to wrapper logs.
+to Tessera Workbench logs.
 
 ## Source and release split
 

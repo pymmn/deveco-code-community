@@ -1,7 +1,7 @@
 # Contributing
 
-Thanks for helping improve DevEco Code Community Desktop. This is an
-unofficial community project and all participation is expected to follow the
+Thanks for helping improve Tessera Workbench. This is an independent
+open-source project and all participation is expected to follow the
 [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Good first contributions
@@ -30,8 +30,8 @@ Security issues must not be filed as normal public issues. Follow
 ### Build from a clean checkout
 
 ```powershell
-git clone https://github.com/pymmn/deveco-code-community.git
-cd deveco-code-community
+git clone https://github.com/pymmn/tessera-workbench.git
+cd tessera-workbench
 pwsh -NoProfile -File scripts/bootstrap.ps1
 cd app
 npm start

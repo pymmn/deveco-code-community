@@ -2,9 +2,14 @@
 
 ## Executive summary
 
-This repository is an **unofficial community wrapper**. The upstream DevEco
-Code repository is distributed under Apache-2.0 and permits modification and
-redistribution when its license and notice obligations are met.
+This repository is the **Tessera Workbench**, an independent open-source
+wrapper. The upstream DevEco Code repository is distributed under Apache-2.0
+and permits modification and redistribution when its license and notice
+obligations are met.
+
+The project was formerly published as **DevEco Code Community Desktop** through
+`v0.1.5`. The rename separates the project identity from the upstream product
+and reduces the risk of implying official origin or endorsement.
 
 No explicit license term prohibiting this open-source publication was found in
 the reviewed upstream files. The project can proceed with:
@@ -50,7 +55,7 @@ Apache-2.0 Section 4 requires, in substance:
 Project response:
 
 - Root `LICENSE` contains Apache-2.0.
-- Root `NOTICE` records community copyright, unofficial status, upstream
+- Root `NOTICE` records project copyright, unofficial status, upstream
   attribution, generated-UI modification categories, and runtime separation.
 - `third_party/deveco-code/NOTICE` reproduces the upstream NOTICE in full.
 - `third_party/deveco-code/LICENSING.md` preserves the upstream licensing
@@ -90,12 +95,13 @@ official origin or endorsement.
 
 ## Trademark risk controls
 
-- Repository name: `deveco-code-community`.
-- Product label: `DevEco Code Community Desktop`.
-- Every prominent description starts with "unofficial community project".
+- Repository name: `tessera-workbench`.
+- Product label: `Tessera Workbench`.
+- Every prominent description states that the project is independent and
+  unofficial.
 - No Huawei, DevEco Code, or DevEco Studio official logo is used as project
   identity.
-- The in-app community mark is original.
+- The in-app mosaic mark is original.
 - Release notes state that compatibility references are descriptive only.
 - `TRADEMARKS.md` defines naming rules for forks.
 - The project does not claim certification, partnership, employment, or official

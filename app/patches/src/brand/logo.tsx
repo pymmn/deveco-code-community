@@ -1,7 +1,23 @@
 import { type ComponentProps } from "solid-js"
 
-const MARK_PATH =
-  "M4.25 3.25h5.5a8.25 8.25 0 0 1 0 16.5h-5.5V3.25Zm4.1 3.7v9.1h1.4a4.55 4.55 0 0 0 0-9.1h-1.4Z"
+const MarkTiles = () => {
+  return (
+    <>
+      <rect x="4" y="4.5" width="16" height="5.5" rx="2.2" fill="var(--surface-brand-base)" />
+      <rect
+        x="9.25"
+        y="12"
+        width="5.5"
+        height="7.5"
+        rx="2"
+        fill="var(--surface-brand-base)"
+        opacity="0.82"
+      />
+      <rect x="4.75" y="16.25" width="3.25" height="3.25" rx="1.1" fill="var(--icon-weak-base)" opacity="0.48" />
+      <rect x="16" y="16.25" width="3.25" height="3.25" rx="1.1" fill="var(--icon-success-base)" />
+    </>
+  )
+}
 
 export const Mark = (props: { class?: string }) => {
   return (
@@ -14,14 +30,7 @@ export const Mark = (props: { class?: string }) => {
       aria-hidden="true"
     >
       <rect x="1" y="1" width="22" height="22" rx="6.5" fill="var(--surface-brand-base)" opacity="0.14" />
-      <path
-        d={MARK_PATH}
-        fill="var(--icon-weak-base)"
-        opacity="0.55"
-        transform="translate(2.15 2.15) scale(0.82)"
-      />
-      <path d={MARK_PATH} fill="var(--surface-brand-base)" fill-rule="evenodd" />
-      <circle cx="19.15" cy="19.15" r="1.85" fill="var(--icon-success-base)" />
+      <MarkTiles />
     </svg>
   )
 }
@@ -38,14 +47,9 @@ export const Splash = (props: Pick<ComponentProps<"svg">, "ref" | "class">) => {
       aria-hidden="true"
     >
       <rect x="12" y="22" width="56" height="56" rx="17" fill="var(--surface-brand-base)" opacity="0.12" />
-      <path
-        d={MARK_PATH}
-        fill="var(--icon-weak-base)"
-        opacity="0.5"
-        transform="translate(22.4 32.4) scale(2.06)"
-      />
-      <path d={MARK_PATH} fill="var(--surface-brand-base)" fill-rule="evenodd" transform="translate(16 26) scale(2.06)" />
-      <circle cx="60" cy="72" r="4.5" fill="var(--icon-success-base)" />
+      <g transform="translate(16 26) scale(2.06)">
+        <MarkTiles />
+      </g>
     </svg>
   )
 }
@@ -58,40 +62,33 @@ export const Logo = (props: { class?: string }) => {
       fill="none"
       classList={{ [props.class ?? ""]: !!props.class }}
       role="img"
-      aria-label="DevEco Code Community"
+      aria-label="Tessera Workbench"
     >
       <g transform="translate(0 12)">
         <rect x="1" y="1" width="22" height="22" rx="6.5" fill="var(--surface-brand-base)" opacity="0.14" />
-        <path
-          d={MARK_PATH}
-          fill="var(--icon-weak-base)"
-          opacity="0.55"
-          transform="translate(2.15 2.15) scale(0.82)"
-        />
-        <path d={MARK_PATH} fill="var(--surface-brand-base)" fill-rule="evenodd" />
-        <circle cx="19.15" cy="19.15" r="1.85" fill="var(--icon-success-base)" />
+        <MarkTiles />
       </g>
       <text
         x="37"
         y="31"
         fill="var(--text-strong)"
         font-family="'Segoe UI Variable Display', 'Segoe UI', 'Microsoft YaHei UI', sans-serif"
-        font-size="30"
+        font-size="29"
         font-weight="650"
-        letter-spacing="-1"
+        letter-spacing="-0.9"
       >
-        DevEco
+        Tessera
       </text>
       <text
         x="38"
         y="44"
         fill="var(--text-weak)"
         font-family="'Segoe UI Variable Text', 'Segoe UI', 'Microsoft YaHei UI', sans-serif"
-        font-size="8.5"
+        font-size="8.2"
         font-weight="600"
-        letter-spacing="3.05"
+        letter-spacing="2.7"
       >
-        CODE COMMUNITY
+        WORKBENCH
       </text>
     </svg>
   )

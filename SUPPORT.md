@@ -54,5 +54,5 @@ patches are the fastest way to improve the project.
 ## Commercial and official support
 
 No commercial support or official Huawei support is offered. Do not represent
-this community project as an official support channel.
+this independent project as an official support channel.
 

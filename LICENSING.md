@@ -2,12 +2,12 @@
 
 ## Scope
 
-This repository contains an unofficial community wrapper made of original
-Electron main-process code, a preload bridge, an independent extension center,
-documentation, tests, build scripts, and incremental integration patches for
-the upstream DevEco Code UI.
+This repository contains the Tessera Workbench, an independent open-source
+wrapper made of original Electron main-process code, a preload bridge, an
+independent extension center, documentation, tests, build scripts, and
+incremental integration patches for the upstream DevEco Code UI.
 
-Original community code in this repository is licensed under the
+Original Tessera Workbench code in this repository is licensed under the
 [Apache License 2.0](LICENSE).
 
 Upstream DevEco Code code and the official Windows runtime are also distributed

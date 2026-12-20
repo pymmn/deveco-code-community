@@ -1,13 +1,15 @@
-DevEco Code Community Desktop
-Copyright (c) 2026 DevEco Code Community contributors
+Tessera Workbench
+Copyright (c) 2026 Tessera Workbench contributors
 
-This repository is an unofficial community desktop and WebUI wrapper for
-DevEco Code. It is not affiliated with, endorsed by, sponsored by, or operated
-by Huawei Technologies Co., Ltd., DevEco Code upstream maintainers, or their
-affiliates. The names DevEco, DevEco Code, DevEco Studio, HUAWEI, and
-HarmonyOS are used only to describe factual compatibility and origin.
+This repository is an independent open-source desktop and WebUI workbench for
+the upstream DevEco Code runtime. It was formerly published as DevEco Code
+Community Desktop through version 0.1.5. It is not affiliated with, endorsed
+by, sponsored by, or operated by Huawei Technologies Co., Ltd., DevEco Code
+upstream maintainers, or their affiliates. The names DevEco, DevEco Code,
+DevEco Studio, HUAWEI, and HarmonyOS are used only to describe factual
+compatibility and origin.
 
-Original community wrapper code is licensed under the Apache License 2.0.
+Original Tessera Workbench wrapper code is licensed under the Apache License 2.0.
 See LICENSE and LICENSING.md.
 
 Upstream attribution
@@ -23,7 +25,7 @@ The upstream MIT notice is preserved in LICENSES/MIT.txt.
 This project builds a desktop entry point, Electron bridge, extension center,
 and a set of incremental compatibility patches around the upstream SolidJS UI.
 The generated UI used by distributed builds therefore contains modifications
-for desktop integration, community branding, titlebar behavior, and theme
+for desktop integration, project branding, titlebar behavior, and theme
 selection. These modifications are documented in app/patches/ and the public
 Git history.
 

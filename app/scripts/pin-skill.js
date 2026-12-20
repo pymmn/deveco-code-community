@@ -66,7 +66,7 @@ async function main() {
       level: "curated",
       reviewed: true,
       reviewedAt: new Date().toISOString().slice(0, 10),
-      testedWith: "DevEco Code Community 0.1.4",
+      testedWith: "Tessera Workbench 0.1.4",
     },
     install: {
       kind: "skill",

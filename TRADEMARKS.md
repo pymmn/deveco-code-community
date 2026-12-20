@@ -2,13 +2,14 @@
 
 ## Unofficial status
 
-DevEco Code Community Desktop is an independent community project. It is not
-affiliated with, endorsed by, sponsored by, or operated by Huawei Technologies
-Co., Ltd., the DevEco Code upstream maintainers, or their affiliates.
+Tessera Workbench is an independent open-source project. It is not affiliated
+with, endorsed by, sponsored by, or operated by Huawei Technologies Co., Ltd.,
+the DevEco Code upstream maintainers, or their affiliates.
 
 The project does not use Huawei or DevEco official logos as its identity. The
-in-application community mark and the repository artwork are original to this
-project.
+in-application mosaic mark and the repository artwork are original to this
+project. The project was formerly published as DevEco Code Community Desktop
+through version 0.1.5.
 
 ## Nominative use
 
@@ -25,8 +26,8 @@ official support.
 
 ## Rules for forks and distributions
 
-- Keep the words "unofficial" and "community" visible in the project name,
-  repository description, release title, and first-screen documentation.
+- Keep the project's independent and unofficial status visible in the repository
+  description, release title, and first-screen documentation.
 - Do not use Huawei, DevEco Code, DevEco Studio, or HarmonyOS official logos,
   icons, or trade dress in a way that implies official status.
 - Do not rename a fork in a way that a reasonable user could mistake for the

@@ -44,7 +44,7 @@ jobs:
 
       - name: Build and verify legal bundle
         run: |
-          $bundle = Join-Path $env:RUNNER_TEMP "deveco-code-community-legal.zip"
+          $bundle = Join-Path $env:RUNNER_TEMP "tessera-workbench-legal.zip"
           & ./scripts/build-legal-bundle.ps1 -OutputPath $bundle
           & ./scripts/verify-legal-bundle.ps1 -BundlePath $bundle
 

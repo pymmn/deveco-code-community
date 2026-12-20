@@ -23,10 +23,13 @@ const { applySessionSecurity, applyContentsSecurity, isTrusted, openExternal } =
 const { register: registerProtocols, mimeFor } = require("./protocol")
 const menu = require("./menu")
 const settings = require("./settings")
+const { LEGACY_PROFILE_NAME, migrateLegacyProfile } = require("./profile")
 
 const DEV = !app.isPackaged || process.argv.includes("--dev")
 const SMOKE = process.argv.includes("--smoke")
 const WEBUI = process.argv.includes("--webui")
+const APP_NAME = "Tessera Workbench"
+const APP_ID = "io.github.pymmn.TesseraWorkbench"
 const RENDERER_ORIGIN = "oc://renderer"
 const EXTENSIONS_ORIGIN = "oc://extensions"
 const TRUSTED_ORIGINS = [RENDERER_ORIGIN, EXTENSIONS_ORIGIN]
@@ -46,8 +49,13 @@ protocol.registerSchemesAsPrivileged([
   },
 ])
 
-app.setName("DevEco Code")
-if (process.platform === "win32") app.setAppUserModelId("com.deveco.desktop")
+app.setName(APP_NAME)
+if (process.platform === "win32") app.setAppUserModelId(APP_ID)
+
+const profileMigration = migrateLegacyProfile({
+  legacyDir: path.join(app.getPath("appData"), LEGACY_PROFILE_NAME),
+  targetDir: app.getPath("userData"),
+})
 
 const state = {
   backend: null,
@@ -494,7 +502,7 @@ function createMainWindow(target, options = {}) {
   const win = new BrowserWindow({
     ...baseWindowOptions(),
     ...bounds,
-    title: "DevEco Code Community",
+    title: "Tessera Workbench",
   })
   attachCommonWindowBehavior(win, "main")
   state.windows.add(win)
@@ -520,7 +528,7 @@ function openExtensionsWindow() {
   const win = new BrowserWindow({
     ...baseWindowOptions(),
     ...bounds,
-    title: "扩展中心 · DevEco Code Community",
+    title: "扩展中心 · Tessera Workbench",
     minWidth: 980,
     minHeight: 660,
   })
@@ -543,7 +551,7 @@ function bootDocumentUrl() {
   .bar{width:190px;height:3px;border-radius:2px;background:#242c3a;overflow:hidden}
   .bar i{display:block;width:40%;height:100%;background:#8b7cf6;border-radius:2px;animation:slide 1.1s ease-in-out infinite}
   @keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
-  </style></head><body><div class="wrap" role="status" aria-live="polite"><div class="mark"></div><div class="title">DevEco Code Community</div>
+  </style></head><body><div class="wrap" role="status" aria-live="polite"><div class="mark"></div><div class="title">Tessera Workbench</div>
   <div class="sub">正在启动本地运行时，通常需要几秒…</div><div class="bar"><i></i></div></div></body></html>`
   return `data:text/html;charset=utf-8,${encodeURIComponent(html)}`
 }
@@ -706,8 +714,8 @@ function openProject() {
 function showAbout() {
   const win = focusedMainWindow() || state.extensionWindow
   const detail = [
-    "DevEco Code Community Desktop",
-    "社区封装版 · 非官方项目",
+    "Tessera Workbench",
+    "独立开源工作台 · 非官方项目",
     "与华为及 DevEco Code 上游维护者无隶属关系。",
     "",
     `桌面外壳：${app.getVersion()}`,
@@ -720,8 +728,8 @@ function showAbout() {
   ].join("\n")
   const options = {
     type: "info",
-    title: "关于 DevEco Code Community",
-    message: "DevEco Code Community Desktop",
+    title: "关于 Tessera Workbench",
+    message: "Tessera Workbench",
     detail,
     buttons: ["确定"],
   }
@@ -733,9 +741,9 @@ function exportDebugLogs() {
   const directory = path.join(app.getPath("userData"), "logs")
   fs.mkdirSync(directory, { recursive: true })
   const stamp = new Date().toISOString().replace(/[:.]/g, "-")
-  const file = path.join(directory, `deveco-${stamp}.log`)
+  const file = path.join(directory, `tessera-${stamp}.log`)
   const header = [
-    "DevEco Code diagnostic log",
+    "Tessera Workbench diagnostic log",
     `time=${new Date().toISOString()}`,
     `app=${app.getVersion()}`,
     `electron=${process.versions.electron}`,
@@ -759,7 +767,7 @@ function exportDebugLogs() {
 
 async function showNotification(payload) {
   if (!Notification.isSupported()) return
-  const title = payload.title || "DevEco Code"
+  const title = payload.title || "Tessera Workbench"
   const body = payload.description || ""
   const href = payload.href || ""
   const notification = new Notification({
@@ -820,7 +828,7 @@ function runMenuAction(action, win) {
         type: "info",
         title: "检查更新",
         message: "当前为本地封装版本",
-        detail: `DevEco Code Community ${app.getVersion()}\n上游运行时 ${state.backend ? state.backend.exe : "未启动"}\n\n本版本不内置自动更新，请通过项目仓库获取新版本。`,
+        detail: `Tessera Workbench ${app.getVersion()}\n上游运行时 ${state.backend ? state.backend.exe : "未启动"}\n\n本版本不内置自动更新，请通过项目仓库获取新版本。`,
         }
         if (target) dialog.showMessageBox(target, options)
         else dialog.showMessageBox(options)
@@ -940,7 +948,7 @@ function buildTray() {
         { label: "退出", click: () => app.quit() },
       ]
     : [
-        { label: "打开 DevEco Code", click: () => focusMainWindow() || createMainWindow(initialUrl()) },
+        { label: "打开 Tessera Workbench", click: () => focusMainWindow() || createMainWindow(initialUrl()) },
         { label: "扩展中心", click: () => openExtensionsWindow() },
         { label: "打开项目…", click: openProject },
         { type: "separator" },
@@ -956,7 +964,7 @@ function buildTray() {
         { label: "退出", click: () => app.quit() },
       ]
   state.tray = new Tray(icon.resize({ width: 16, height: 16 }))
-  state.tray.setToolTip(WEBUI ? "DevEco Code Community · WebUI" : "DevEco Code Community")
+  state.tray.setToolTip(WEBUI ? "Tessera Workbench · WebUI" : "Tessera Workbench")
   state.tray.setContextMenu(Menu.buildFromTemplate(items))
   state.tray.on("click", () => {
     if (WEBUI) {
@@ -1001,6 +1009,24 @@ async function waitForExtensionsReady(win, timeoutMs = 20_000) {
   } catch {
     return null
   }
+}
+
+async function waitForDesktopShortcuts(win, timeoutMs = 10_000) {
+  const deadline = Date.now() + timeoutMs
+  let status = null
+  while (Date.now() < deadline) {
+    try {
+      status = await win.webContents.executeJavaScript(`(() => ({
+        extensions: Boolean(document.getElementById("deveco-extensions-shortcut")),
+        account: Boolean(document.getElementById("deveco-account-shortcut"))
+      }))()`)
+      if (status && status.extensions && status.account) return status
+    } catch {
+      // The titlebar may still be rendering.
+    }
+    await delay(100)
+  }
+  return status
 }
 
 async function runInteractionProbe(win) {
@@ -1173,6 +1199,7 @@ async function runSmoke() {
     }
     await delay(250)
   }
+  await waitForDesktopShortcuts(win)
   let interaction = null
   if (process.argv.includes("--interaction")) {
     try {
@@ -1611,7 +1638,7 @@ async function startDesktop() {
   } catch (error) {
     const message = String((error && error.message) || error)
     remember(`[startup] ${message}\n`)
-    if (!SMOKE) dialog.showErrorBox("无法启动 DevEco Code", message)
+    if (!SMOKE) dialog.showErrorBox("无法启动 Tessera Workbench", message)
     await stopForExit(1)
   }
 }
@@ -1702,7 +1729,7 @@ async function startWebUI() {
     },
   })
   remember(`[webui] ${url}\n`)
-  console.log(`[webui] DevEco Code WebUI: ${url}`)
+  console.log(`[webui] Tessera Workbench WebUI: ${url}`)
   if (SMOKE) {
     await runWebUISmoke(url)
     return
@@ -1758,6 +1785,11 @@ if (!gotLock) {
       state.timings.appReadyMs = Date.now() - STARTED_AT
       remember(`[startup] electron ready in ${state.timings.appReadyMs}ms\n`)
       initializeState()
+      if (profileMigration.ok && profileMigration.copied.length > 0) {
+        remember(`[profile] migrated ${profileMigration.copied.length} legacy entries\n`)
+      } else if (profileMigration.errors.length > 0) {
+        remember(`[profile] migration incomplete: ${profileMigration.errors.join("; ")}\n`)
+      }
       registerProtocols()
       if (WEBUI) {
         try {
@@ -1765,7 +1797,7 @@ if (!gotLock) {
         } catch (error) {
           const message = String((error && error.message) || error)
           remember(`[webui] ${message}\n`)
-          if (!SMOKE) dialog.showErrorBox("无法启动 DevEco Code WebUI", message)
+          if (!SMOKE) dialog.showErrorBox("无法启动 Tessera Workbench WebUI", message)
           await stopForExit(1)
         }
         return
@@ -1774,7 +1806,7 @@ if (!gotLock) {
     })
     .catch(async (error) => {
       remember(`[startup] ${String((error && error.stack) || error)}\n`)
-      if (!SMOKE) dialog.showErrorBox("DevEco Code 启动失败", String((error && error.message) || error))
+      if (!SMOKE) dialog.showErrorBox("Tessera Workbench 启动失败", String((error && error.message) || error))
       await stopForExit(1)
     })
 }

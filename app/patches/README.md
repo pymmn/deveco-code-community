@@ -27,10 +27,10 @@
 
 ## 3. 主题增量合并
 
-`theme/deveco.json` 是社区覆盖层，不是完整主题文件。`apply-theme-patch.mjs` 会把它合并进当前上游主题：
+`theme/deveco.json` 是项目覆盖层，不是完整主题文件。`apply-theme-patch.mjs` 会把它合并进当前上游主题：
 
 - 保留上游新增的字段和 `v2Overrides`；
-- 只替换 palette、合并 overrides、设置社区名称；
+- 只替换 palette、合并 overrides、设置项目名称；
 - `id` 设置为 `deveco`，与主题文件名和 localStorage 中的主题 id 对齐；
 - 旧的 `oc-2` / `opencode` 存储值由 preload 和桌面入口一次性迁移到 `deveco`；
 - 构建结束按字节恢复上游主题文件。
@@ -40,8 +40,8 @@
 UI 构建完成后会扫描 `app/ui`：
 
 - 不允许残留 `opencode.ai/docs`、OpenCode Discord、anomalyco issue、desktop-feedback、changelog 拉取；
-- 必须包含 `DevEco Code Community` 标题；
-- 必须包含 `CODE COMMUNITY` 品牌字标；
+- 必须包含 `Tessera Workbench` 标题；
+- 必须包含 `WORKBENCH` 品牌字标；
 - 必须包含主题缓存失效标记和 `deveco.theme.community.v2` 迁移标记。
 
 因此上游变化不会被静默忽略，也不会用旧文件覆盖新上游。

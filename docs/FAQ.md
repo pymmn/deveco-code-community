@@ -2,9 +2,16 @@
 
 ## Is this an official Huawei or DevEco Code product?
 
-No. It is an unofficial community wrapper. It is not affiliated with or
+No. It is an independent open-source wrapper. It is not affiliated with or
 endorsed by Huawei or the upstream maintainers. See
 [TRADEMARKS.md](../TRADEMARKS.md).
+
+## Why was the project renamed?
+
+The project was previously called **DevEco Code Community Desktop**. That name
+could be mistaken for an official Huawei product or an upstream distribution.
+It is now **Tessera Workbench**, an independent brand that describes a modular
+workbench. Historical `v0.1.5` tags, assets, and binaries retain the old name.
 
 ## Do I need to install DevEco Code separately?
 

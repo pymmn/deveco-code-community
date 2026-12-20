@@ -1063,5 +1063,5 @@ async function start() {
 
 void start().catch((error) => {
   const message = String(error?.stack || error)
-  document.body.innerHTML = `<pre style="padding:24px;white-space:pre-wrap;color:#f2eeee;background:#131010;font:13px/1.6 Consolas,monospace">DevEco Code 桌面 UI 启动失败\n\n${message.replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" })[c] ?? c)}</pre>`
+  document.body.innerHTML = `<pre style="padding:24px;white-space:pre-wrap;color:#f2eeee;background:#131010;font:13px/1.6 Consolas,monospace">Tessera Workbench 桌面 UI 启动失败\n\n${message.replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" })[c] ?? c)}</pre>`
 })

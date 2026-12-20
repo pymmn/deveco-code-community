@@ -1,6 +1,6 @@
 {
   "$schema": "../desktop-theme.schema.json",
-  "name": "DevEco Code Community",
+  "name": "Tessera Workbench",
   "id": "deveco",
   "light": {
     "palette": {

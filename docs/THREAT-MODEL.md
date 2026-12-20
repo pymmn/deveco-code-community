@@ -2,7 +2,7 @@
 
 ## Scope
 
-This threat model covers the community wrapper: Electron main process, preload
+This threat model covers Tessera Workbench: Electron main process, preload
 bridge, desktop renderer integration, extension center, local backend
 lifecycle, account bridge, build scripts, and release packaging.
 

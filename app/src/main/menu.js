@@ -8,15 +8,15 @@ function build({ actions, dev }) {
     template.push({
       label: app.getName(),
       submenu: [
-        { label: "关于 DevEco Code Community", click: () => actions.about() },
+        { label: `关于 ${app.getName()}`, click: () => actions.about() },
         { type: "separator" },
         { label: "检查更新…", click: () => actions.checkForUpdates() },
         { type: "separator" },
-        { role: "hide", label: "隐藏 DevEco Code" },
+        { role: "hide", label: `隐藏 ${app.getName()}` },
         { role: "hideOthers", label: "隐藏其他应用" },
         { role: "unhide", label: "全部显示" },
         { type: "separator" },
-        { label: "退出 DevEco Code", accelerator: "Cmd+Q", click: () => actions.quit() },
+        { label: `退出 ${app.getName()}`, accelerator: "Cmd+Q", click: () => actions.quit() },
       ],
     })
   }
@@ -132,7 +132,7 @@ function build({ actions, dev }) {
       { label: "导出诊断日志", click: () => actions.exportLogs() },
       { label: "打开数据目录", click: () => actions.showDataFolder() },
       { type: "separator" },
-      { label: "关于 DevEco Code Community", click: () => actions.about() },
+      { label: `关于 ${app.getName()}`, click: () => actions.about() },
     ],
   })
 

@@ -105,7 +105,7 @@ rejected with a warning.
 
 | Level | Meaning |
 | --- | --- |
-| `curated` | Selected by this community catalog |
+| `curated` | Selected by the built-in Tessera Workbench catalog |
 | `community` | Third-party source not fully reviewed |
 | `local` | User-maintained source |
 

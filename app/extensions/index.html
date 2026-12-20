@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#0e1116" />
-    <title>扩展中心 · DevEco Code Community</title>
+    <title>扩展中心 · Tessera Workbench</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -16,15 +16,13 @@
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" focusable="false">
               <rect x="1" y="1" width="22" height="22" rx="6.5" fill="currentColor" opacity="0.14"></rect>
-              <path
-                d="M4.25 3.25h5.5a8.25 8.25 0 0 1 0 16.5h-5.5V3.25Zm4.1 3.7v9.1h1.4a4.55 4.55 0 0 0 0-9.1h-1.4Z"
-                fill="currentColor"
-                fill-rule="evenodd"
-              ></path>
-              <circle cx="19.15" cy="19.15" r="1.85" fill="#4fd1a1"></circle>
+              <rect x="4" y="4.5" width="16" height="5.5" rx="2.2" fill="currentColor"></rect>
+              <rect x="9.25" y="12" width="5.5" height="7.5" rx="2" fill="currentColor" opacity="0.82"></rect>
+              <rect x="4.75" y="16.25" width="3.25" height="3.25" rx="1.1" fill="currentColor" opacity="0.48"></rect>
+              <rect x="16" y="16.25" width="3.25" height="3.25" rx="1.1" fill="#4fd1a1"></rect>
             </svg>
           </span>
-          <span class="brand-name">DevEco Code Community</span>
+          <span class="brand-name">Tessera Workbench</span>
           <span class="brand-badge">非官方</span>
           <span class="brand-separator" aria-hidden="true"></span>
           <span class="brand-section">扩展中心</span>
@@ -40,7 +38,7 @@
 
       <div class="layout">
         <aside class="sidebar">
-          <p class="sidebar-kicker">社区扩展</p>
+          <p class="sidebar-kicker">扩展工作台</p>
           <nav class="tabs" aria-label="扩展分类" role="tablist" aria-orientation="vertical">
             <button
               id="tab-discover"
@@ -177,7 +175,7 @@
 
           <div class="sidebar-footer">
             <span class="pulse-dot" aria-hidden="true"></span>
-            社区版只负责写入本地配置，由上游运行时加载。
+            Tessera Workbench 只负责写入本地配置，由上游运行时加载。
           </div>
         </aside>
 
@@ -186,7 +184,7 @@
             <div class="page-heading">
               <h1 id="pageTitle">发现扩展</h1>
               <p id="pageSubtitle" class="page-subtitle">
-                从社区精选与本地注册表发现 MCP、技能与插件；先核对来源和权限，再预览安装。
+                从精选目录与本地注册表发现 MCP、技能与插件；先核对来源和权限，再预览安装。
               </p>
             </div>
             <div id="pageActions" class="page-actions"></div>
@@ -385,10 +383,10 @@
             <section id="panel-discover" class="panel is-active" role="tabpanel" aria-labelledby="tab-discover">
               <article class="intro-card registry-intro">
                 <div class="intro-copy">
-                  <span class="intro-label">社区精选</span>
+                  <span class="intro-label">精选目录</span>
                   <h2>先看来源与风险，再决定是否安装</h2>
                   <p>
-                    内置社区精选只读，本地注册表可追加。安装先进入预览，不会静默写入配置。
+                    内置精选目录只读，本地注册表可追加。安装先进入预览，不会静默写入配置。
                   </p>
                 </div>
                 <div class="intro-metrics">

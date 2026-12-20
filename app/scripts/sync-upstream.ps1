@@ -54,7 +54,7 @@ $replacements = @(
     )
   },
   @{
-    Name = "社区主题"
+    Name = "项目主题"
     MergeTheme = Join-Path $patchDir "theme\deveco.json"
     Target = Join-Path $upstreamRoot "packages\ui\src\theme\themes\deveco.json"
   },
@@ -182,12 +182,12 @@ $replacements = @(
     Text = @(
       @{
         From = "DevEco Code menu"
-        To = "DevEco Code Community menu"
+        To = "Tessera Workbench menu"
         Required = $false
       },
       @{
         From = ">DevEco Code</DropdownMenu.GroupLabel>"
-        To = ">DevEco Code Community</DropdownMenu.GroupLabel>"
+        To = ">Tessera Workbench</DropdownMenu.GroupLabel>"
         Required = $false
       }
     )
@@ -994,18 +994,18 @@ try {
       throw "构建产物仍包含上游品牌链接：$pattern"
     }
   }
-  if (-not (Get-Content -LiteralPath $index -Raw).Contains("DevEco Code Community")) {
-    throw "构建产物标题未包含社区品牌。"
+  if (-not (Get-Content -LiteralPath $index -Raw).Contains("Tessera Workbench")) {
+    throw "构建产物标题未包含项目品牌。"
   }
-  if (-not (Select-String -Path $assets -Pattern "CODE COMMUNITY" -SimpleMatch -Quiet)) {
-    throw "构建产物未包含社区 Logo。"
+  if (-not (Select-String -Path $assets -Pattern "WORKBENCH" -SimpleMatch -Quiet)) {
+    throw "构建产物未包含项目 Logo。"
   }
   $preload = Join-Path $appRoot "ui\oc-theme-preload.js"
   if (-not (Test-Path -LiteralPath $preload) -or -not (Get-Content -LiteralPath $preload -Raw).Contains("deveco-theme-cache-version")) {
     throw "构建产物缺少主题缓存失效标记。"
   }
   if (-not (Get-Content -LiteralPath $preload -Raw).Contains('communityMarker = "deveco.theme.community.v2"')) {
-    throw "构建产物缺少社区主题迁移标记。"
+    throw "构建产物缺少项目主题迁移标记。"
   }
 
   Write-Host "桌面 UI 已构建：$index"

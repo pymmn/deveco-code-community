@@ -44,7 +44,10 @@ if ($checked -eq 0) {
 }
 
 $legalBundles = @(
-  Get-ChildItem -LiteralPath $root -File -Filter "deveco-code-community-*-legal.zip"
+  Get-ChildItem -LiteralPath $root -File -Filter "*-legal.zip" |
+    Where-Object {
+      $_.Name -match "^(?:tessera-workbench|deveco-code-community)-"
+    }
 )
 if ($legalBundles.Count -gt 1) {
   throw "Expected at most one legal bundle in $root"

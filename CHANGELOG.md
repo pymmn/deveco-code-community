@@ -1,17 +1,29 @@
 # Changelog
 
-All notable changes to DevEco Code Community Desktop are documented here.
+All notable changes to Tessera Workbench are documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
-for the community wrapper. The wrapper version is independent from the
+for the wrapper. The wrapper version is independent from the
 upstream DevEco Code runtime version.
+
+> The project was published as **DevEco Code Community Desktop** through
+> `v0.1.5`. It was renamed to **Tessera Workbench** afterward. Historical
+> versions, tags, asset names, and hashes remain unchanged for auditability.
 
 ## [Unreleased]
 
 ### Added
 
 - Reproducible legal-bundle generation and verification for release assets.
+
+### Changed
+
+- Renamed the project and product identity to **Tessera Workbench** to avoid
+  confusion with the official Huawei / DevEco Code product.
+- Added one-time migration for safe legacy settings, Skill cache, local storage,
+  and IndexedDB data from the old `DevEco Code` profile. Existing profiles and
+  the official `~/.config/deveco` authentication data are never overwritten.
 
 ### Fixed
 
@@ -136,6 +148,6 @@ features.
   repository.
 - Initial Windows x64 NSIS installer and portable build.
 
-[Unreleased]: https://github.com/pymmn/deveco-code-community/compare/v0.1.5...HEAD
-[0.1.5]: https://github.com/pymmn/deveco-code-community/releases/tag/v0.1.5
+[Unreleased]: https://github.com/pymmn/tessera-workbench/compare/v0.1.5...HEAD
+[0.1.5]: https://github.com/pymmn/tessera-workbench/releases/tag/v0.1.5
 

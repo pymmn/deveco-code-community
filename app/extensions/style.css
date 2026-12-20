@@ -2525,7 +2525,7 @@ textarea:focus-visible {
   }
 }
 
-/* DevEco Code Community — Signal Desk bridge */
+/* Tessera Workbench — Signal Desk bridge */
 ::selection {
   background: rgba(139, 124, 246, 0.3);
   color: #f7f5ff;
@@ -2607,7 +2607,7 @@ textarea:focus-visible {
 
 .tab.is-featured::after {
   color: var(--signal);
-  content: "社区精选";
+  content: "精选目录";
 }
 
 .tab.is-active {

@@ -73,7 +73,7 @@ Launch the unpacked executable with an absolute `--report` path and verify the
 report before building the final installer:
 
 ```powershell
-$exe = (Resolve-Path 'dist\win-unpacked\DevEco Code.exe').Path
+$exe = (Resolve-Path 'dist\win-unpacked\Tessera Workbench.exe').Path
 $report = Join-Path (Get-Location) 'packaged-smoke.json'
 $process = Start-Process -FilePath $exe `
   -ArgumentList @('--smoke', '--report', $report) -Wait -PassThru
@@ -122,16 +122,20 @@ deveco-runtime-0.0.0-develop-202612141503-win32-x64.zip
 
 Upload:
 
-- `DevEco.Code-X.Y.Z-x64.exe`;
-- `DevEco.Code-X.Y.Z-portable.exe`;
+- `Tessera.Workbench-X.Y.Z-x64.exe`;
+- `Tessera.Workbench-X.Y.Z-portable.exe`;
 - runtime archive;
-- `deveco-code-community-X.Y.Z-legal.zip`;
+- `tessera-workbench-X.Y.Z-legal.zip`;
 - `SHA256SUMS.txt`;
 - `sbom.spdx.json`.
 
 GitHub normalizes spaces in uploaded release asset names to dots. Use the
-published `DevEco.Code-...` names in links, checksums, and verification
-instructions; the local build output may retain `DevEco Code-...`.
+published `Tessera.Workbench-...` names in links, checksums, and verification
+instructions; the local build output may retain `Tessera Workbench-...`.
+
+The already-published `v0.1.5` assets are a historical exception: they retain
+their original `DevEco.Code-...` and `deveco-code-community-...` filenames.
+Do not rename or replace those immutable assets.
 
 The legal bundle contains:
 
@@ -148,7 +152,7 @@ Build it from the repository copies rather than staging files manually:
 
 ```powershell
 & ./scripts/build-legal-bundle.ps1 `
-  -OutputPath "outputs/release-vX.Y.Z/deveco-code-community-X.Y.Z-legal.zip"
+  -OutputPath "outputs/release-vX.Y.Z/tessera-workbench-X.Y.Z-legal.zip"
 ```
 
 The builder copies the canonical repository versions, verifies every entry
