@@ -16,8 +16,9 @@ for auditability, but the original private development snapshots are not
 rewritten into synthetic Git history.
 
 > **Project rename:** the project was published as **DevEco Code Community
-> Desktop** through `v0.1.5` and was renamed to **Tessera Workbench** afterward.
-> Existing tags, asset filenames, hashes, and release binaries remain unchanged.
+> Desktop** through `v0.1.5`. It is now **DevEco Code Workbench**; an interim
+> name, **Tessera Workbench**, was never shipped as a release. Existing tags,
+> asset filenames, hashes, and release binaries remain unchanged.
 
 > **v0.1.5 erratum (2026-12-20):** the published legal bundle contains an older
 > 1,351-byte copy of `third_party/deveco-code/LICENSING.md` with a broken

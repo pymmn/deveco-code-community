@@ -1,16 +1,17 @@
-Tessera Workbench
-Copyright (c) 2026 Tessera Workbench contributors
+DevEco Code Workbench
+Copyright (c) 2026 DevEco Code Workbench contributors
 
 This repository is an independent open-source desktop and WebUI workbench for
 the upstream DevEco Code runtime. It was formerly published as DevEco Code
-Community Desktop through version 0.1.5. It is not affiliated with, endorsed
-by, sponsored by, or operated by Huawei Technologies Co., Ltd., DevEco Code
-upstream maintainers, or their affiliates. The names DevEco, DevEco Code,
-DevEco Studio, HUAWEI, and HarmonyOS are used only to describe factual
-compatibility and origin.
+Community Desktop through version 0.1.5. An interim name, Tessera Workbench,
+was used briefly in the repository but never shipped as a release. It is not
+affiliated with, endorsed by, sponsored by, or operated by Huawei Technologies
+Co., Ltd., DevEco Code upstream maintainers, or their affiliates. The names
+DevEco, DevEco Code, DevEco Studio, HUAWEI, and HarmonyOS are used only to
+describe factual compatibility and origin.
 
-Original Tessera Workbench wrapper code is licensed under the Apache License 2.0.
-See LICENSE and LICENSING.md.
+Original DevEco Code Workbench wrapper code is licensed under the Apache License
+2.0. See LICENSE and LICENSING.md.
 
 Upstream attribution
 --------------------

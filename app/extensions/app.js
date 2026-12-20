@@ -262,7 +262,7 @@ function recordError(scope, error) {
 
 function extensionApi() {
   const api = window.deveco && window.deveco.extensions
-  if (!api) throw new Error("桌面扩展桥接不可用，请从 Tessera Workbench 桌面端打开扩展中心。")
+  if (!api) throw new Error("桌面扩展桥接不可用，请从 DevEco Code Workbench 桌面端打开扩展中心。")
   return api
 }
 

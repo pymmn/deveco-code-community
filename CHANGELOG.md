@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Tessera Workbench are documented here.
+All notable changes to DevEco Code Workbench are documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
@@ -8,8 +8,10 @@ for the wrapper. The wrapper version is independent from the
 upstream DevEco Code runtime version.
 
 > The project was published as **DevEco Code Community Desktop** through
-> `v0.1.5`. It was renamed to **Tessera Workbench** afterward. Historical
-> versions, tags, asset names, and hashes remain unchanged for auditability.
+> `v0.1.5`. It is now **DevEco Code Workbench**. An interim name, **Tessera
+> Workbench**, was used briefly in the repository but never shipped as a
+> release. Historical versions, tags, asset names, and hashes remain unchanged
+> for auditability.
 
 ## [Unreleased]
 
@@ -19,11 +21,13 @@ upstream DevEco Code runtime version.
 
 ### Changed
 
-- Renamed the project and product identity to **Tessera Workbench** to avoid
-  confusion with the official Huawei / DevEco Code product.
+- Renamed the project and product identity to **DevEco Code Workbench**. The
+  name keeps the upstream product name for discoverability while the README,
+  UI, and NOTICE keep the unofficial status prominent.
 - Added one-time migration for safe legacy settings, Skill cache, local storage,
-  and IndexedDB data from the old `DevEco Code` profile. Existing profiles and
-  the official `~/.config/deveco` authentication data are never overwritten.
+  and IndexedDB data from the interim `Tessera Workbench` profile and the
+  original `DevEco Code` profile. Existing profiles and the official
+  `~/.config/deveco` authentication data are never overwritten.
 
 ### Fixed
 
@@ -148,6 +152,6 @@ features.
   repository.
 - Initial Windows x64 NSIS installer and portable build.
 
-[Unreleased]: https://github.com/pymmn/tessera-workbench/compare/v0.1.5...HEAD
-[0.1.5]: https://github.com/pymmn/tessera-workbench/releases/tag/v0.1.5
+[Unreleased]: https://github.com/pymmn/deveco-code-workbench/compare/v0.1.5...HEAD
+[0.1.5]: https://github.com/pymmn/deveco-code-workbench/releases/tag/v0.1.5
 

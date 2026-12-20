@@ -20,7 +20,7 @@
       },
       "tags": ["design", "frontend", "visual", "layout"],
       "permissions": ["作为提示词载入 Skill 内容", "读取 Skill 附带的参考资料"],
-      "requires": ["Tessera Workbench 0.1.4 或更高版本", "能够访问 GitHub"],
+      "requires": ["DevEco Code Workbench 0.1.4 或更高版本", "能够访问 GitHub"],
       "risk": "Skill 内容会进入模型上下文；请先阅读 SKILL.md 与引用资料，确认其设计建议符合项目品牌与可访问性要求。",
       "trust": {
         "level": "curated",
@@ -58,7 +58,7 @@
       },
       "tags": ["design", "theme", "color", "design-system"],
       "permissions": ["作为提示词载入 Skill 内容", "读取 Skill 附带的参考与示例"],
-      "requires": ["Tessera Workbench 0.1.4 或更高版本", "能够访问 GitHub"],
+      "requires": ["DevEco Code Workbench 0.1.4 或更高版本", "能够访问 GitHub"],
       "risk": "主题建议不会自动修改项目文件；应用前仍需检查对比度、色盲可读性与品牌授权。",
       "trust": {
         "level": "curated",
@@ -96,7 +96,7 @@
       },
       "tags": ["testing", "browser", "playwright", "e2e"],
       "permissions": ["作为提示词载入 Skill 内容", "运行本地测试脚本", "控制浏览器", "读取页面内容"],
-      "requires": ["Tessera Workbench 0.1.4 或更高版本", "Node.js 18 或更高版本", "Playwright"],
+      "requires": ["DevEco Code Workbench 0.1.4 或更高版本", "Node.js 18 或更高版本", "Playwright"],
       "risk": "测试脚本可能启动浏览器与本地进程，并访问被测页面。请只在可信项目中使用，避免把包含凭据的会话暴露给不可信页面。",
       "trust": {
         "level": "curated",
@@ -134,7 +134,7 @@
       },
       "tags": ["mcp", "authoring", "development", "testing"],
       "permissions": ["作为提示词载入 Skill 内容", "可能生成服务代码", "读取附带的参考资料"],
-      "requires": ["Tessera Workbench 0.1.4 或更高版本", "Node.js 或 Python 运行环境"],
+      "requires": ["DevEco Code Workbench 0.1.4 或更高版本", "Node.js 或 Python 运行环境"],
       "risk": "生成的 MCP 服务仍需单独审查依赖、权限、网络访问与许可证；不要把示例令牌或私有端点写入公开仓库。",
       "trust": {
         "level": "curated",
@@ -172,7 +172,7 @@
       },
       "tags": ["skills", "authoring", "workflow", "evaluation"],
       "permissions": ["作为提示词载入 Skill 内容", "运行本地辅助脚本", "读取本地 Skill 结构"],
-      "requires": ["Tessera Workbench 0.1.4 或更高版本", "Node.js 或 Python 运行环境"],
+      "requires": ["DevEco Code Workbench 0.1.4 或更高版本", "Node.js 或 Python 运行环境"],
       "risk": "生成的 Skill 可能包含脚本、外部引用或网络调用；安装到团队仓库前应逐项审阅并补充许可证信息。",
       "trust": {
         "level": "curated",
@@ -210,7 +210,7 @@
       },
       "tags": ["pdf", "documents", "ocr", "forms"],
       "permissions": ["作为提示词载入 Skill 内容", "运行本地脚本处理文件", "读取或写入 PDF"],
-      "requires": ["Tessera Workbench 0.1.4 或更高版本", "Python 环境", "常用 PDF 处理工具"],
+      "requires": ["DevEco Code Workbench 0.1.4 或更高版本", "Python 环境", "常用 PDF 处理工具"],
       "risk": "PDF 中可能包含敏感内容，处理脚本通常需要读写本地文件。请先审阅 SKILL.md 与脚本，并只在最小必要目录中运行。",
       "trust": {
         "level": "curated",
@@ -248,7 +248,7 @@
       },
       "tags": ["testing", "browser", "playwright", "e2e"],
       "permissions": ["作为提示词载入 Skill 内容", "运行本地脚本", "控制浏览器"],
-      "requires": ["Tessera Workbench 0.1.4 或更高版本", "Node.js", "Playwright"],
+      "requires": ["DevEco Code Workbench 0.1.4 或更高版本", "Node.js", "Playwright"],
       "risk": "社区条目未经过本项目人工复核，脚本可能启动浏览器并访问页面。请先阅读源码与许可证，再决定是否安装。",
       "trust": {
         "level": "community",
@@ -285,7 +285,7 @@
       },
       "tags": ["security", "review", "web", "supply-chain"],
       "permissions": ["作为提示词载入 Skill 内容", "读取附带的参考资料"],
-      "requires": ["Tessera Workbench 0.1.4 或更高版本", "能够访问 GitHub"],
+      "requires": ["DevEco Code Workbench 0.1.4 或更高版本", "能够访问 GitHub"],
       "risk": "安全建议不能替代专业审计。社区条目未经过本项目人工复核，应用前请结合项目威胁模型、合规要求与依赖许可证判断。",
       "trust": {
         "level": "community",
@@ -322,7 +322,7 @@
       },
       "tags": ["design", "review", "accessibility", "frontend"],
       "permissions": ["作为提示词载入 Skill 内容", "读取附带的审查清单"],
-      "requires": ["Tessera Workbench 0.1.4 或更高版本", "能够访问 GitHub"],
+      "requires": ["DevEco Code Workbench 0.1.4 或更高版本", "能够访问 GitHub"],
       "risk": "审查结论需要结合真实页面与目标用户验证；Skill 不会自动修改代码，也不会替代人工可用性测试。",
       "trust": {
         "level": "curated",
@@ -360,7 +360,7 @@
       },
       "tags": ["github", "issues", "community", "workflow"],
       "permissions": ["作为提示词载入 Skill 内容", "读取附带的模板"],
-      "requires": ["Tessera Workbench 0.1.4 或更高版本", "GitHub 账号（发布时）"],
+      "requires": ["DevEco Code Workbench 0.1.4 或更高版本", "GitHub 账号（发布时）"],
       "risk": "生成的 Issue 可能包含日志、路径或复现数据；发布前请移除令牌、个人信息与未公开的安全细节。",
       "trust": {
         "level": "curated",
@@ -398,7 +398,7 @@
       },
       "tags": ["performance", "web", "caching", "core-web-vitals"],
       "permissions": ["作为提示词载入 Skill 内容", "读取附带的参考指标"],
-      "requires": ["Tessera Workbench 0.1.4 或更高版本", "可运行性能测量的目标环境"],
+      "requires": ["DevEco Code Workbench 0.1.4 或更高版本", "可运行性能测量的目标环境"],
       "risk": "性能结论依赖真实网络、设备和数据；应用优化前请先建立基线并确认不会破坏缓存或安全策略。",
       "trust": {
         "level": "curated",
@@ -436,7 +436,7 @@
       },
       "tags": ["supabase", "postgres", "database", "rls"],
       "permissions": ["作为提示词载入 Skill 内容", "读取附带的 SQL 参考"],
-      "requires": ["Tessera Workbench 0.1.4 或更高版本", "Supabase/Postgres 项目上下文"],
+      "requires": ["DevEco Code Workbench 0.1.4 或更高版本", "Supabase/Postgres 项目上下文"],
       "risk": "数据库建议可能触及权限、数据迁移与生产性能；执行任何 SQL 前请先在测试环境验证并做好备份。",
       "trust": {
         "level": "curated",
@@ -474,7 +474,7 @@
       },
       "tags": ["planning", "brainstorming", "product", "discovery"],
       "permissions": ["作为提示词载入 Skill 内容", "读取附带的参考资料"],
-      "requires": ["Tessera Workbench 0.1.4 或更高版本", "能够访问 GitHub"],
+      "requires": ["DevEco Code Workbench 0.1.4 或更高版本", "能够访问 GitHub"],
       "risk": "头脑风暴输出不是需求确认；进入实现前仍需与干系人确认范围、优先级与验收标准。",
       "trust": {
         "level": "curated",
@@ -512,7 +512,7 @@
       },
       "tags": ["debugging", "testing", "diagnostics", "workflow"],
       "permissions": ["作为提示词载入 Skill 内容", "运行本地诊断脚本"],
-      "requires": ["Tessera Workbench 0.1.4 或更高版本", "可复现问题的项目环境"],
+      "requires": ["DevEco Code Workbench 0.1.4 或更高版本", "可复现问题的项目环境"],
       "risk": "诊断脚本可能读取日志、环境变量或本地文件；共享诊断输出前请移除令牌、路径与个人信息。",
       "trust": {
         "level": "curated",
@@ -550,7 +550,7 @@
       },
       "tags": ["testing", "tdd", "quality", "workflow"],
       "permissions": ["作为提示词载入 Skill 内容", "读取附带的测试参考"],
-      "requires": ["Tessera Workbench 0.1.4 或更高版本", "项目已具备可运行的测试命令"],
+      "requires": ["DevEco Code Workbench 0.1.4 或更高版本", "项目已具备可运行的测试命令"],
       "risk": "TDD 不能替代集成测试与人工验收；请确认测试覆盖真实边界，并避免为了通过测试而弱化断言。",
       "trust": {
         "level": "curated",
@@ -588,7 +588,7 @@
       },
       "tags": ["planning", "workflow", "execution", "review"],
       "permissions": ["作为提示词载入 Skill 内容", "读取附带的计划模板"],
-      "requires": ["Tessera Workbench 0.1.4 或更高版本", "能够访问 GitHub"],
+      "requires": ["DevEco Code Workbench 0.1.4 或更高版本", "能够访问 GitHub"],
       "risk": "计划需要随实现反馈更新；不要把计划文本当作已完成工作的证明，仍应以测试和产物验收为准。",
       "trust": {
         "level": "curated",
@@ -626,7 +626,7 @@
       },
       "tags": ["react", "nextjs", "performance", "frontend"],
       "permissions": ["作为提示词载入 Skill 内容", "读取附带的规则集"],
-      "requires": ["Tessera Workbench 0.1.4 或更高版本", "React 或 Next.js 项目上下文"],
+      "requires": ["DevEco Code Workbench 0.1.4 或更高版本", "React 或 Next.js 项目上下文"],
       "risk": "规则集面向 React/Next.js；本项目官方 UI 使用 SolidJS，不能把这些建议直接套用到上游前端。应用前请确认框架与版本。",
       "trust": {
         "level": "curated",
@@ -664,7 +664,7 @@
       },
       "tags": ["design", "review", "accessibility", "web"],
       "permissions": ["作为提示词载入 Skill 内容", "读取附带的准则"],
-      "requires": ["Tessera Workbench 0.1.4 或更高版本", "可访问的页面或设计稿"],
+      "requires": ["DevEco Code Workbench 0.1.4 或更高版本", "可访问的页面或设计稿"],
       "risk": "社区条目未经过本项目人工复核且未声明许可证。使用或再分发前请向来源确认授权，并结合真实用户测试判断。",
       "trust": {
         "level": "community",

@@ -2,14 +2,17 @@
 
 ## Executive summary
 
-This repository is the **Tessera Workbench**, an independent open-source
+This repository is the **DevEco Code Workbench**, an independent open-source
 wrapper. The upstream DevEco Code repository is distributed under Apache-2.0
 and permits modification and redistribution when its license and notice
 obligations are met.
 
 The project was formerly published as **DevEco Code Community Desktop** through
-`v0.1.5`. The rename separates the project identity from the upstream product
-and reduces the risk of implying official origin or endorsement.
+`v0.1.5`. The current name, **DevEco Code Workbench**, deliberately retains the
+upstream product name for discoverability. It is used descriptively only, and
+every prominent surface states that the project is unofficial. This leaves
+residual trademark risk, which is managed by the controls below rather than
+claimed away.
 
 No explicit license term prohibiting this open-source publication was found in
 the reviewed upstream files. The project can proceed with:
@@ -95,13 +98,15 @@ official origin or endorsement.
 
 ## Trademark risk controls
 
-- Repository name: `tessera-workbench`.
-- Product label: `Tessera Workbench`.
+- Repository name: `deveco-code-workbench`.
+- Product label: `DevEco Code Workbench`.
+- The name is nominative: “DevEco Code” identifies the upstream runtime, and
+  “Workbench” identifies this independent wrapper.
 - Every prominent description states that the project is independent and
   unofficial.
 - No Huawei, DevEco Code, or DevEco Studio official logo is used as project
   identity.
-- The in-app mosaic mark is original.
+- The in-app W mark and repository artwork are original.
 - Release notes state that compatibility references are descriptive only.
 - `TRADEMARKS.md` defines naming rules for forks.
 - The project does not claim certification, partnership, employment, or official

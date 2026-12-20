@@ -2,7 +2,7 @@
 
 ## Requirement
 
-The Tessera Workbench wrapper must not lock future upstream updates.
+The DevEco Code Workbench wrapper must not lock future upstream updates.
 
 A recorded upstream commit exists for reproducibility:
 

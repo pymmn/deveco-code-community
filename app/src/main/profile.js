@@ -1,7 +1,7 @@
 const fs = require("node:fs")
 const path = require("node:path")
 
-const LEGACY_PROFILE_NAME = "DevEco Code"
+const LEGACY_PROFILE_NAMES = ["Tessera Workbench", "DevEco Code"]
 const SAFE_PROFILE_ENTRIES = ["settings.json", "skill-cache", "Local Storage", "IndexedDB"]
 
 function isDirectory(directory) {
@@ -36,28 +36,32 @@ function copyEntry(source, target) {
   })
 }
 
-function migrateLegacyProfile({ legacyDir, targetDir, entries = SAFE_PROFILE_ENTRIES }) {
+function migrateLegacyProfile({ legacyDir, legacyDirs, targetDir, entries = SAFE_PROFILE_ENTRIES }) {
+  const requested = Array.isArray(legacyDirs) ? legacyDirs.filter(Boolean) : [legacyDir].filter(Boolean)
   const result = {
     ok: false,
     reason: "",
-    source: legacyDir,
+    source: requested[0] || "",
+    sources: [],
     target: targetDir,
     copied: [],
     skipped: [],
     errors: [],
   }
-  if (!legacyDir || !targetDir) {
+  if (requested.length === 0 || !targetDir) {
     result.reason = "missing-path"
     return result
   }
 
-  const source = path.resolve(legacyDir)
+  const sources = [...new Set(requested.map((directory) => path.resolve(directory)))]
+  result.sources = sources
   const target = path.resolve(targetDir)
-  if (source === target) {
+  if (sources.includes(target)) {
     result.reason = "same-path"
     return result
   }
-  if (!isDirectory(source)) {
+  const available = sources.filter(isDirectory)
+  if (available.length === 0) {
     result.reason = "legacy-missing"
     return result
   }
@@ -74,23 +78,23 @@ function migrateLegacyProfile({ legacyDir, targetDir, entries = SAFE_PROFILE_ENT
     return result
   }
 
-  for (const entry of entries) {
-    const from = path.join(source, entry)
-    const to = path.join(target, entry)
-    if (!fs.existsSync(from)) {
-      result.skipped.push(entry)
-      continue
-    }
-    try {
-      copyEntry(from, to)
-      result.copied.push(entry)
-    } catch (error) {
-      result.errors.push(`${entry}: ${String((error && error.message) || error)}`)
+  for (const source of available) {
+    for (const entry of entries) {
+      const from = path.join(source, entry)
+      const to = path.join(target, entry)
+      if (!fs.existsSync(from)) continue
+      try {
+        copyEntry(from, to)
+        if (!result.copied.includes(entry)) result.copied.push(entry)
+      } catch (error) {
+        result.errors.push(`${entry}: ${String((error && error.message) || error)}`)
+      }
     }
   }
 
+  result.skipped = entries.filter((entry) => !result.copied.includes(entry))
   result.ok = result.errors.length === 0
   return result
 }
 
-module.exports = { LEGACY_PROFILE_NAME, SAFE_PROFILE_ENTRIES, migrateLegacyProfile }
+module.exports = { LEGACY_PROFILE_NAMES, SAFE_PROFILE_ENTRIES, migrateLegacyProfile }

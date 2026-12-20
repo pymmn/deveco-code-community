@@ -14,7 +14,7 @@ Historical binaries are kept for auditability but are not patched in place.
 
 Please use GitHub's private vulnerability reporting:
 
-<https://github.com/pymmn/tessera-workbench/security/advisories/new>
+<https://github.com/pymmn/deveco-code-workbench/security/advisories/new>
 
 If the private advisory form is unavailable, open a minimal public issue that
 asks the maintainer to provide a private channel. **Do not include exploit
@@ -52,7 +52,7 @@ offered.
 - Local backend authentication, loopback binding, and process lifecycle.
 - Path traversal, command injection, URL validation, and archive/hash checks in
   the extension center.
-- Account-status and OAuth bridge behavior in the Tessera Workbench wrapper.
+- Account-status and OAuth bridge behavior in the DevEco Code Workbench wrapper.
 - Secret leakage in logs, screenshots, build output, or release artifacts.
 - Supply-chain weaknesses in the wrapper's build and release process.
 - Packaging mistakes that expose local files or omit legal notices.
@@ -60,7 +60,7 @@ offered.
 ## Out of scope for this repository
 
 - Vulnerabilities in the upstream DevEco Code runtime or official SolidJS UI
-  that are reproducible without the Tessera Workbench wrapper. Report those through the
+  that are reproducible without the DevEco Code Workbench wrapper. Report those through the
   upstream project's security process:
   <https://gitcode.com/openharmony-sig/deveco-code/blob/develop/SECURITY.md>
 - Malicious behavior in a third-party MCP server, Skill, or Plugin after the

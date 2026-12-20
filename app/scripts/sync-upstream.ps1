@@ -182,12 +182,12 @@ $replacements = @(
     Text = @(
       @{
         From = "DevEco Code menu"
-        To = "Tessera Workbench menu"
+        To = "DevEco Code Workbench menu"
         Required = $false
       },
       @{
         From = ">DevEco Code</DropdownMenu.GroupLabel>"
-        To = ">Tessera Workbench</DropdownMenu.GroupLabel>"
+        To = ">DevEco Code Workbench</DropdownMenu.GroupLabel>"
         Required = $false
       }
     )
@@ -994,7 +994,7 @@ try {
       throw "构建产物仍包含上游品牌链接：$pattern"
     }
   }
-  if (-not (Get-Content -LiteralPath $index -Raw).Contains("Tessera Workbench")) {
+  if (-not (Get-Content -LiteralPath $index -Raw).Contains("DevEco Code Workbench")) {
     throw "构建产物标题未包含项目品牌。"
   }
   if (-not (Select-String -Path $assets -Pattern "WORKBENCH" -SimpleMatch -Quiet)) {

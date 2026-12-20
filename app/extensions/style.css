@@ -2525,7 +2525,7 @@ textarea:focus-visible {
   }
 }
 
-/* Tessera Workbench — Signal Desk bridge */
+/* DevEco Code Workbench — Signal Desk bridge */
 ::selection {
   background: rgba(139, 124, 246, 0.3);
   color: #f7f5ff;

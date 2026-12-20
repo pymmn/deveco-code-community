@@ -40,7 +40,7 @@
 UI 构建完成后会扫描 `app/ui`：
 
 - 不允许残留 `opencode.ai/docs`、OpenCode Discord、anomalyco issue、desktop-feedback、changelog 拉取；
-- 必须包含 `Tessera Workbench` 标题；
+- 必须包含 `DevEco Code Workbench` 标题；
 - 必须包含 `WORKBENCH` 品牌字标；
 - 必须包含主题缓存失效标记和 `deveco.theme.community.v2` 迁移标记。
 

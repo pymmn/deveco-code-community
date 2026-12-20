@@ -41,7 +41,7 @@ expertise in. Review is advisory unless the maintainer delegates merge rights.
   rationale in the PR.
 - If consensus is unclear, the maintainer decides and records the reason.
 - Changes to upstream business logic should be proposed upstream, not hidden in
-  the Tessera Workbench wrapper.
+  the DevEco Code Workbench wrapper.
 
 ## Upstream relationship
 
@@ -79,7 +79,7 @@ review. Maintainer access is limited to the minimum permissions required.
 
 ## Project assets and trademarks
 
-The project name, repository, release channel, and mosaic logo are managed
+The project name, repository, release channel, and W logo are managed
 by the maintainer for the benefit of the community. They may not be used to
 imply official Huawei or DevEco Code status. See
 [TRADEMARKS.md](TRADEMARKS.md).

@@ -46,7 +46,7 @@ if ($checked -eq 0) {
 $legalBundles = @(
   Get-ChildItem -LiteralPath $root -File -Filter "*-legal.zip" |
     Where-Object {
-      $_.Name -match "^(?:tessera-workbench|deveco-code-community)-"
+      $_.Name -match "^(?:deveco-code-workbench|tessera-workbench|deveco-code-community)-"
     }
 )
 if ($legalBundles.Count -gt 1) {

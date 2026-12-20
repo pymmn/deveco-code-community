@@ -2,7 +2,7 @@
 
 ## Goals
 
-Tessera Workbench adds a secure desktop shell, a local browser mode, and a
+DevEco Code Workbench adds a secure desktop shell, a local browser mode, and a
 runtime extension center around the upstream DevEco Code runtime and SolidJS
 UI. It was formerly published as DevEco Code Community Desktop through `v0.1.5`.
 
@@ -81,7 +81,7 @@ Desktop-only UI additions:
 
 - titlebar extension-center entry;
 - account status/login control;
-- Tessera Workbench branding;
+- DevEco Code Workbench branding;
 - window and theme integration.
 
 Business routing, state management, agent behavior, and upstream components
@@ -118,9 +118,10 @@ port forward, LAN/public reverse proxy, or an untrusted local process.
 
 ## Startup flow
 
-1. Electron migrates safe data from the legacy `DevEco Code` profile when the
-   new `Tessera Workbench` profile does not already exist, then loads settings
-   from the application user-data directory.
+1. Electron checks the new `DevEco Code Workbench` profile. If it is empty, the
+   wrapper first copies safe entries from the interim `Tessera Workbench`
+   profile, then fills missing entries from the original `DevEco Code` profile.
+   Settings are then loaded from the application user-data directory.
 2. The real main window is created and displays a local startup surface.
 3. Desktop mode generates a random Basic Auth secret; WebUI mode uses a
    loopback port without Basic Auth.
@@ -160,7 +161,7 @@ The discovery catalog combines:
 
 Trust levels:
 
-- `curated`: selected by the built-in Tessera Workbench catalog;
+- `curated`: selected by the built-in DevEco Code Workbench catalog;
 - `community`: third-party source not fully reviewed;
 - `local`: user-maintained registry.
 
@@ -183,7 +184,7 @@ The login control calls a main-process account service. That service:
 6. triggers provider/model refresh.
 
 Passwords, cookies, and OAuth tokens are not exposed to the renderer or written
-to Tessera Workbench logs.
+to DevEco Code Workbench logs.
 
 ## Source and release split
 

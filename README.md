@@ -1,23 +1,24 @@
-# Tessera Workbench
+# DevEco Code Workbench
 
-[![Release](https://img.shields.io/github/v/release/pymmn/tessera-workbench?display_name=release)](https://github.com/pymmn/tessera-workbench/releases/latest)
+[![Release](https://img.shields.io/github/v/release/pymmn/deveco-code-workbench?display_name=release)](https://github.com/pymmn/deveco-code-workbench/releases/latest)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4.svg)](#下载)
 [![Status](https://img.shields.io/badge/status-open--source%20preview-orange.svg)](ROADMAP.md)
 
-> **Independent open-source project.** Tessera Workbench 是独立的桌面与 WebUI 工作台，不是华为官方产品，也不隶属于 DevEco Code 上游维护者或华为。项目只复用上游运行时与 SolidJS 前端，不暗示任何官方认证、合作或背书。
+> **Independent open-source project.** DevEco Code Workbench 是独立的桌面与 WebUI 工作台，不是华为官方产品，也不隶属于 DevEco Code 上游维护者或华为。项目只复用上游运行时与 SolidJS 前端，不暗示任何官方认证、合作或背书。
 
 > **Rename notice.** The project was published as **DevEco Code Community
-> Desktop** through `v0.1.5`. It is now **Tessera Workbench**. The `v0.1.5`
-> tag, binary names, UI branding, and hashes remain historical and were not
-> silently replaced.
+> Desktop** through `v0.1.5`. It is now **DevEco Code Workbench**. An interim
+> name, **Tessera Workbench**, appeared briefly in the repository but was never
+> shipped as a release. The `v0.1.5` tag, binary names, UI branding, and hashes
+> remain historical and were not silently replaced.
 
 **English at a glance:** An independent open-source desktop and WebUI wrapper
 for the upstream DevEco Code runtime, with an upstream-following build, a
 hardened Electron bridge, in-app HUAWEI ID login, and a modular MCP / Skill /
 Plugin extension center.
 
-![Tessera Workbench](docs/assets/tessera-workbench.png)
+![DevEco Code Workbench](docs/assets/deveco-code-workbench.png)
 
 ## 下载
 
@@ -25,14 +26,14 @@ Plugin extension center.
 
 | 下载 | 适用场景 |
 | --- | --- |
-| [安装版](https://github.com/pymmn/tessera-workbench/releases/download/v0.1.5/DevEco.Code-0.1.5-x64.exe) | 需要开始菜单、桌面快捷方式和卸载入口 |
-| [便携版](https://github.com/pymmn/tessera-workbench/releases/download/v0.1.5/DevEco.Code-0.1.5-portable.exe) | 不想安装，直接运行体验 |
-| [校验值](https://github.com/pymmn/tessera-workbench/releases/download/v0.1.5/SHA256SUMS.txt) | 下载后核对文件完整性 |
-| [法律声明包](https://github.com/pymmn/tessera-workbench/releases/download/v0.1.5/deveco-code-community-0.1.5-legal.zip) | LICENSE、NOTICE、商标与第三方归属 |
-| [SBOM](https://github.com/pymmn/tessera-workbench/releases/download/v0.1.5/sbom.spdx.json) | 软件物料清单 |
+| [安装版](https://github.com/pymmn/deveco-code-workbench/releases/download/v0.1.5/DevEco.Code-0.1.5-x64.exe) | 需要开始菜单、桌面快捷方式和卸载入口 |
+| [便携版](https://github.com/pymmn/deveco-code-workbench/releases/download/v0.1.5/DevEco.Code-0.1.5-portable.exe) | 不想安装，直接运行体验 |
+| [校验值](https://github.com/pymmn/deveco-code-workbench/releases/download/v0.1.5/SHA256SUMS.txt) | 下载后核对文件完整性 |
+| [法律声明包](https://github.com/pymmn/deveco-code-workbench/releases/download/v0.1.5/deveco-code-community-0.1.5-legal.zip) | LICENSE、NOTICE、商标与第三方归属 |
+| [SBOM](https://github.com/pymmn/deveco-code-workbench/releases/download/v0.1.5/sbom.spdx.json) | 软件物料清单 |
 
 `v0.1.5` 的二进制、文件名和界面品牌均产生于重命名之前，因此仍显示旧名称；
-这不是又一次静默改名。后续源码构建和下一次发布使用 **Tessera Workbench**。
+这不是又一次静默改名。后续源码构建和下一次发布使用 **DevEco Code Workbench**。
 
 安装版和便携版都已包含官方运行时。下载后建议先核对：
 
@@ -61,15 +62,17 @@ Get-FileHash '.\DevEco.Code-0.1.5-portable.exe' -Algorithm SHA256
 
 ## 名称与历史
 
-项目现名为 **Tessera Workbench**。“Tessera”指马赛克中的独立小块，对应可自由
-拼接的 MCP、Skill 与 Plugin 架构；“Workbench”表示桌面端与 WebUI 共用的工作台。
-名称不复用 `DevEco`、`HUAWEI` 或 `HarmonyOS` 作为项目身份。
+项目现名为 **DevEco Code Workbench**。名称中的 “DevEco Code” 只用于说明
+封装的上游运行时与兼容对象；“Workbench”表示桌面端与 WebUI 共用、可自由拼接
+MCP、Skill 与 Plugin 的工作台。项目是独立的非官方开源项目，不代表华为、DevEco
+Code 上游维护者或任何官方渠道，也不暗示认证、合作或背书。
 
 历史发布保留原名以便审计：
 
 - `v0.1.5` 及更早版本仍以 **DevEco Code Community Desktop** 发布；
+- 仓库曾短暂使用 **Tessera Workbench** 作为过渡名，该名称没有对应任何发布；
 - 已有标签、资产文件名、哈希和发布说明不会被覆盖；
-- 旧 GitHub 地址会重定向到 `pymmn/tessera-workbench`；
+- 旧 GitHub 地址会重定向到 `pymmn/deveco-code-workbench`；
 - `DevEco Code` 仅用于事实性描述上游运行时、官方 SolidJS UI 与兼容关系。
 
 ## 版本与发布
@@ -94,7 +97,7 @@ Get-FileHash '.\DevEco.Code-0.1.5-portable.exe' -Algorithm SHA256
 ## 目录结构
 
 ```text
-tessera-workbench/
+deveco-code-workbench/
 ├─ upstream/                    官方源码（bootstrap 拉取，独立 Git 仓库）
 ├─ scripts/bootstrap.ps1        拉取上游、校验运行时、构建 UI
 ├─ app/
@@ -133,8 +136,8 @@ tessera-workbench/
 - 仅重建官方 UI 时需要 `upstream/packages/app` 的依赖
 
 ```powershell
-git clone https://github.com/pymmn/tessera-workbench.git
-cd tessera-workbench
+git clone https://github.com/pymmn/deveco-code-workbench.git
+cd deveco-code-workbench
 pwsh -NoProfile -File scripts/bootstrap.ps1
 cd app
 npm start
@@ -425,19 +428,19 @@ npx electron . --webui --smoke --report webui-smoke.json
 ```powershell
 cd app
 npx electron-builder --dir
-.\dist\win-unpacked\"Tessera Workbench.exe" --smoke --report packaged-smoke.json
+.\dist\win-unpacked\"DevEco Code Workbench.exe" --smoke --report packaged-smoke.json
 
 npx electron-builder --win nsis portable
 ```
 
 产物：
 
-- `app/dist/Tessera Workbench-0.1.5-x64.exe`（NSIS 安装包）
-- `app/dist/Tessera Workbench-0.1.5-portable.exe`（便携版）
+- `app/dist/DevEco Code Workbench-0.1.5-x64.exe`（NSIS 安装包）
+- `app/dist/DevEco Code Workbench-0.1.5-portable.exe`（便携版）
 - `outputs/` 中保留同名交付副本与 `SHA256SUMS.txt`
 
 GitHub Release 会把上传资产名中的空格规范化为点，因此公开下载页使用
-`Tessera.Workbench-...`；本地构建产物保留 `Tessera Workbench-...` 名称。
+`DevEco.Code.Workbench-...`；本地构建产物保留 `DevEco Code Workbench-...` 名称。
 已发布的 `v0.1.5` 历史资产仍使用 `DevEco.Code-...`。
 
 安装包未签名，Windows SmartScreen 会提示“未知发布者”。正式分发前应配置代码签名证书。
@@ -482,7 +485,7 @@ GitHub Release 会把上传资产名中的空格规范化为点，因此公开�
 
 ## 许可、归属与非官方声明
 
-- Tessera Workbench 封装层、扩展中心、脚本和文档采用 [Apache-2.0](LICENSE)。
+- DevEco Code Workbench 封装层、扩展中心、脚本和文档采用 [Apache-2.0](LICENSE)。
 - 上游 DevEco Code 采用 Apache-2.0，并源自 OpenCode；上游 NOTICE 与 MIT
   声明完整保存在 [third_party/deveco-code](third_party/deveco-code/)。
 - 官方运行时作为单独 Release 资产分发，内部保留其 `LICENSE`、`LICENSING.md`、
