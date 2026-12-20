@@ -9,6 +9,16 @@ upstream DevEco Code runtime version.
 
 ## [Unreleased]
 
+### Added
+
+- Reproducible legal-bundle generation and verification for release assets.
+
+### Fixed
+
+- Clarified Desktop random Basic Auth versus WebUI loopback-only no-auth mode.
+- Corrected the 0.1.3 historical-build statement and the Node.js 22+ source
+  build requirement.
+
 ### Planned
 
 - Signed Windows builds and a signed update manifest.

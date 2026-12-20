@@ -45,7 +45,7 @@ The supported baseline is documented in the README:
 
 - Windows 10/11 x64;
 - Electron runtime pinned by the wrapper lockfile;
-- Node.js 20+ for source builds;
+- Node.js 22+ for source builds;
 - DevEco Studio 6.1+ for full HarmonyOS build/device workflows.
 
 Upstream may change its minimum requirements. The next wrapper release should

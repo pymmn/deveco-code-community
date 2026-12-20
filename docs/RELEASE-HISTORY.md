@@ -15,6 +15,12 @@ created before the public repository existed. Their hashes and sizes are kept
 for auditability, but the original private development snapshots are not
 rewritten into synthetic Git history.
 
+> **v0.1.5 erratum (2026-12-20):** the published legal bundle contains an older
+> 1,351-byte copy of `third_party/deveco-code/LICENSING.md` with a broken
+> relative link. The root Apache-2.0 `LICENSE` is present. The repository copy
+> and legal-bundle pipeline are corrected; the next release will regenerate the
+> bundle. The published binaries, hashes, and tag remain unchanged.
+
 ## Version table
 
 | Version | Date | Status | Installer | Portable | Notes |

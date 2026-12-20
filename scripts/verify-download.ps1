@@ -1,7 +1,8 @@
 [CmdletBinding()]
 param(
   [Parameter(Mandatory = $true)]
-  [string]$Directory
+  [string]$Directory,
+  [switch]$RequireLegalBundle
 )
 
 $ErrorActionPreference = "Stop"
@@ -41,5 +42,22 @@ if ($failed.Count -gt 0) {
 if ($checked -eq 0) {
   throw "No checksum entries were found."
 }
+
+$legalBundles = @(
+  Get-ChildItem -LiteralPath $root -File -Filter "deveco-code-community-*-legal.zip"
+)
+if ($legalBundles.Count -gt 1) {
+  throw "Expected at most one legal bundle in $root"
+}
+if ($legalBundles.Count -eq 1) {
+  & (Join-Path $PSScriptRoot "verify-legal-bundle.ps1") `
+    -BundlePath $legalBundles[0].FullName `
+    -RepositoryRoot (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot "..")).Path
+} elseif ($RequireLegalBundle) {
+  throw "Legal bundle not found in $root"
+} else {
+  Write-Warning "No legal bundle was found; skipping bundle-level validation."
+}
+
 Write-Host "Verified $checked file(s)." -ForegroundColor Green
 

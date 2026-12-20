@@ -42,6 +42,12 @@ jobs:
         working-directory: app
         run: npm test
 
+      - name: Build and verify legal bundle
+        run: |
+          $bundle = Join-Path $env:RUNNER_TEMP "deveco-code-community-legal.zip"
+          & ./scripts/build-legal-bundle.ps1 -OutputPath $bundle
+          & ./scripts/verify-legal-bundle.ps1 -BundlePath $bundle
+
       - name: Audit production and development dependencies
         working-directory: app
         run: npm audit --registry=https://registry.npmjs.org --audit-level=high

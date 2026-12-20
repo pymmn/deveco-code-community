@@ -27,7 +27,7 @@ flowchart LR
     Ext["Extension center<br/>oc://extensions<br/>separate CSP"]
   end
 
-  Backend["Official deveco serve<br/>127.0.0.1, random port<br/>random Basic Auth"]
+  Backend["Official deveco serve<br/>127.0.0.1, random port<br/>Desktop auth / WebUI loopback-only"]
   Runtime["Bundled runtime<br/>deveco.exe"]
   Config["Official global/project config<br/>MCP, Skills, Plugins, auth state"]
   External["External MCP / Skill / Plugin sources"]
@@ -105,19 +105,23 @@ It manages runtime extensions but never becomes a second runtime:
 
 ### Official backend
 
-`deveco serve` is started by the Electron main process. It binds to
-`127.0.0.1` on a random port and receives a random per-launch Basic Auth
-credential. The credential exists only in process memory and is injected into
-requests for the trusted local backend origin.
+`deveco serve` is started by the Electron main process and binds to
+`127.0.0.1` on a random port.
 
-WebUI mode starts the same backend and opens the system browser. It must remain
-loopback-only.
+In Desktop mode, the backend receives a random per-launch Basic Auth credential.
+The credential exists only in process memory and is injected into requests for
+the trusted local backend origin.
+
+WebUI mode starts the same backend, opens the system browser, and deliberately
+disables Basic Auth. It must remain loopback-only. Do not expose it through a
+port forward, LAN/public reverse proxy, or an untrusted local process.
 
 ## Startup flow
 
 1. Electron loads settings from the application user-data directory.
 2. The real main window is created and displays a local startup surface.
-3. A free loopback port and random Basic Auth secret are generated.
+3. Desktop mode generates a random Basic Auth secret; WebUI mode uses a
+   loopback port without Basic Auth.
 4. The bundled runtime starts with `deveco serve`.
 5. `/global/health` is polled until healthy.
 6. The main window loads the official UI in place.

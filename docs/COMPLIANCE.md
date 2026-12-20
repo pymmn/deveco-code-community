@@ -54,13 +54,24 @@ Project response:
   attribution, generated-UI modification categories, and runtime separation.
 - `third_party/deveco-code/NOTICE` reproduces the upstream NOTICE in full.
 - `third_party/deveco-code/LICENSING.md` preserves the upstream licensing
-  policy.
+  policy and includes a repository note that points to the root license.
 - `third_party/deveco-code/LICENSES/MIT.txt` preserves the historical MIT
   notice.
 - `app/patches/README.md`, the patch sources, and public commit history document
   desktop-specific changes.
 - Distributed builds use the upstream runtime's own legal files.
 - The release includes a legal-notices bundle for the wrapper.
+
+The legal bundle is generated from these repository copies by
+`scripts/build-legal-bundle.ps1`. `scripts/verify-legal-bundle.ps1` checks all
+eight files against their source hashes and verifies relative Markdown links
+inside the archive.
+
+The published 0.1.5 bundle predates that pipeline and contains the upstream
+1,351-byte copy of `third_party/deveco-code/LICENSING.md`; its relative
+`LICENSE` link is broken. The root Apache-2.0 license is present in that bundle.
+The source and future release pipeline are corrected, and the next release will
+regenerate the bundle without replacing the published 0.1.5 asset.
 
 ## Surprising license or brand clauses
 

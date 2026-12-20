@@ -14,7 +14,7 @@ model providers, HarmonyOS toolchain, or third-party extensions.
 - User source code and project files.
 - HUAWEI ID authentication state stored by the official runtime.
 - Model-provider keys and OAuth tokens managed by the runtime.
-- Per-launch backend Basic Auth secret.
+- Per-launch Desktop backend Basic Auth secret.
 - MCP, Skill, and Plugin configuration.
 - Local filesystem paths and recent-project metadata.
 - Extension catalog integrity and pinned Skill snapshots.
@@ -28,7 +28,7 @@ model providers, HarmonyOS toolchain, or third-party extensions.
 | Sandboxed preload | High but minimal | Frozen bridge API |
 | Upstream renderer | Medium | Upstream UI code served locally |
 | Extension center | Medium | Local HTML/CSS/JS with strict CSP |
-| Official backend | Medium-high | Loopback HTTP service with random auth |
+| Official backend | Medium-high | Desktop: loopback + random auth. WebUI: loopback-only, no auth |
 | Local configuration | Untrusted input | JSONC, MCP commands, registry files |
 | Remote registry/skills | Untrusted | HTTP, Git repositories, archives |
 | Third-party extensions | Untrusted code | MCP processes, Skills, Plugins |
@@ -82,18 +82,30 @@ Changes to IPC handlers require security-focused tests and review.
 **Threat:** Another process or a remote attacker reaches the agent backend and
 executes tools or reads conversation data.
 
-**Controls:**
+**Desktop controls:**
 
 - bind to `127.0.0.1`;
 - random port per launch;
-- random 256-bit Basic Auth secret;
+- random 256-bit Basic Auth secret (Desktop only);
 - credential retained in memory and not exposed to the renderer;
 - no LAN or public bind option in the wrapper;
 - backend process stopped with the app.
 
+**WebUI controls:**
+
+- bind to `127.0.0.1`;
+- random or explicitly requested loopback port;
+- no Basic Auth by design;
+- no LAN or public bind option in the wrapper;
+- no port forwarding, reverse proxy, or remote exposure;
+- backend process stopped with the app.
+
 **Residual risk:** A local process with access to the same user session may
-inspect process memory or network traffic. Loopback binding is not a substitute
-for OS account isolation.
+inspect process memory or network traffic. In WebUI mode, a local process that
+can connect to the loopback port can reach the API without an application-level
+credential. Loopback binding is not a substitute for OS account isolation.
+WebUI must not be exposed through a reverse proxy or port forward, and must not
+be made reachable by untrusted local processes.
 
 ### 4. OAuth and account compromise
 
@@ -259,7 +271,8 @@ Contributions must preserve all of the following:
 - no remote content in the privileged renderer;
 - no arbitrary shell/file IPC;
 - backend loopback-only binding;
-- random per-launch backend credential;
+- random per-launch Desktop backend credential;
+- WebUI loopback-only mode with no Basic Auth and no proxy/public exposure;
 - extension center without `innerHTML`, `webview`, or `iframe`;
 - no silent extension installation or update;
 - no secrets in Git, logs, screenshots, or release assets;

@@ -95,6 +95,14 @@ Key controls are described in:
 - [docs/COMPLIANCE.md](docs/COMPLIANCE.md)
 - [docs/CODE-SIGNING.md](docs/CODE-SIGNING.md)
 
+## WebUI authentication boundary
+
+WebUI mode is a loopback-only local interface. Unlike Desktop mode, it does not
+enable Basic Auth. Any local process that can connect to the loopback port can
+reach the local API without an application-level credential. Do not port-forward
+or reverse-proxy WebUI, and do not expose it to a LAN, the internet, or
+untrusted local processes.
+
 ## Credentials and personal data
 
 - Do not send HUAWEI ID passwords, OAuth tokens, cookies, private keys, project
